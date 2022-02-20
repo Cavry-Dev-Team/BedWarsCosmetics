@@ -1,0 +1,16 @@
+name: BedwarsCosmetics
+version: 0.0.1-SNAPSHOT
+main: dev.necro.cosmetics.Cosmetics
+authors: [ Necro, JektDV ]
+description: Just an simple bedwars cosmetics plugin
+website: cavrynetwork.xyz
+
+softdepend:
+  - BedWars1058
+  - Vault
+  - Citizens
+  - PlaceholderAPI
+
+commands:
+  cosmetics:
+    description: Run to open cosmetics menu.
