@@ -1,2 +1,2 @@
-# BedwarsCosmetics
-Bedwars Cosmetics for Cavry Bedwars
+# BedWarsCosmetics
+BedWars Cosmetics for Cavry Network BedWars
