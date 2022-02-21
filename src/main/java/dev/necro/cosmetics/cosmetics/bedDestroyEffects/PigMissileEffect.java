@@ -78,7 +78,7 @@ extends BedDestroyCosmetic {
     public void runEffect(final Location bedLocation) {
         final Pig pig = (Pig)bedLocation.getWorld().spawnEntity(bedLocation, EntityType.PIG);
         Misc.noAI((Entity)pig);
-        pig.setSaddle(true);
+        pig.setSaddle(false);
         pig.setVelocity(new Vector(0, 0, 0));
         pig.setCanPickupItems(false);
         pig.setCustomNameVisible(false);
