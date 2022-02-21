@@ -41,7 +41,7 @@ public class ConfirmPurchaseMenu extends Menu {
             pd.setSelectedCosmetic(this.type.getCosmeticType().getId(), this.type.getId());
             CosmeticMenu.open(this.type.getCosmeticType(), this.player, this.page);
             this.player.playSound(this.player.getLocation(), Sound.NOTE_PLING, 1.0F, 2.0F);
-            this.player.sendMessage(TextUtil.colorize("&6You Purchased &a{cosmetic}&6!".replace("{cosmetic}", this.type.getDisplayName())));
+            this.player.sendMessage(TextUtil.colorize("&6You purchased &a{cosmetic}&6!".replace("{cosmetic}", this.type.getDisplayName())));
         }
 
     }
