@@ -51,7 +51,7 @@ extends Cosmetic {
     public abstract String getBedMessage();
 
     public String getShoutKillBedMessage() {
-        return "{victim} &7was {killer}'s final &e#{count}.";
+        return "{victim} &7was {killer}&7's final &e#{count}&7.";
     }
 
     public void runPreview(Player player) {
