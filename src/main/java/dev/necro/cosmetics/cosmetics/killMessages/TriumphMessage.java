@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.inventory.ItemStack
- */
 package dev.necro.cosmetics.cosmetics.killMessages;
 
 import java.util.Arrays;
@@ -14,8 +7,7 @@ import dev.necro.cosmetics.api.cosmetics.killMessages.KillMessageCosmetic;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
-public class TriumphMessage
-extends KillMessageCosmetic {
+public class TriumphMessage extends KillMessageCosmetic {
     public TriumphMessage() {
         super(true);
     }
