@@ -106,7 +106,7 @@ public class BedDestroyEffectsMenu extends CosmeticMenu {
         lore.add("");
         switch(id) {
             case -1:
-                lore.addAll(Arrays.asList("&7Plays the NONE Bed Destroy", "&7when you break a bed."));
+                lore.addAll(Arrays.asList("&7Plays the NONE Bed Destroy when", "&7you break a bed."));
                 break;
             case 0:
                 lore.add("&7Use a random Bed Destroy!");
