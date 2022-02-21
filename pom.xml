@@ -137,7 +137,6 @@
             <artifactId>bedwars-plugin</artifactId>
             <scope>system</scope>
             <version>22.2</version>
-            <systemPath>${project.basedir}/libs/bedwars1058.jar</systemPath>
         </dependency>
         <dependency>
 	   <groupId>net.citizensnpcs</groupId>
