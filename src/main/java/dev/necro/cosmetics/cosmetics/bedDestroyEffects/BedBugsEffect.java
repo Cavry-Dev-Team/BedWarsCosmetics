@@ -25,7 +25,7 @@ extends BedDestroyCosmetic {
 
     @Override
     public List<String> getDescription() {
-        return Arrays.asList("&7Breaking a bed will release", "&7the bugs within");
+        return Arrays.asList("&7Breaking a bed will release the", "&7bugs within");
     }
 
     @Override
