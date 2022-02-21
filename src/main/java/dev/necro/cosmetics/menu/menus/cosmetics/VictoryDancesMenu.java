@@ -59,7 +59,7 @@ public class VictoryDancesMenu extends CosmeticMenu {
                     displayName = item.getItemMeta().getDisplayName();
                 }
 
-                this.player.sendMessage(TextUtil.colorize("&6You Selected &a{cosmetic}&6!".replace("{cosmetic}", displayName)));
+                this.player.sendMessage(TextUtil.colorize("&6You selected &a{cosmetic}&6!".replace("{cosmetic}", displayName)));
                 this.player.playSound(this.player.getLocation(), Sound.NOTE_PLING, 1.0F, 2.0F);
                 this.setMenuItems();
             }
@@ -68,7 +68,7 @@ public class VictoryDancesMenu extends CosmeticMenu {
 
     public List<ItemStack> getItems() {
         List<ItemStack> itemStacks = new ArrayList();
-        itemStacks.add((new ItemBuilder(Material.BARRIER)).setDisplayName("&aNONE").setLore(this.getLore(-1)).addTag("id", -1).build());
+        itemStacks.add((new ItemBuilder(Material.BARRIER)).setDisplayName("&aNone").setLore(this.getLore(-1)).addTag("id", -1).build());
         itemStacks.add((new ItemBuilder(Material.ENDER_CHEST)).setDisplayName("&aRandom Victory Dance").setLore(this.getLore(0)).addTag("id", 0).build());
 
         for(int i = 1; i <= 27; ++i) {
@@ -110,7 +110,7 @@ public class VictoryDancesMenu extends CosmeticMenu {
         lore.add("");
         switch(id) {
             case -1:
-                lore.addAll(Arrays.asList("&7Plays the NONE Victory Dance", "&7when you win."));
+                lore.addAll(Arrays.asList("&7Selecting this options disables", "&7your Victory Dance."));
                 break;
             case 0:
                 lore.add("&7Use a random Victory Dance!");
