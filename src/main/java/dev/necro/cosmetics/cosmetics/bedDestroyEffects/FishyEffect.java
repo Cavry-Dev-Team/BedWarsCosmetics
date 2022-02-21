@@ -39,7 +39,7 @@ extends BedDestroyCosmetic {
 
     @Override
     public List<String> getDescription() {
-        return Arrays.asList("&7Breaking a bed will summon", "&7dehydrated fish looking for", "&7a nearby lake.");
+        return Arrays.asList("&7Breaking a bed will summon", "&7dehydrated fish looking for a", "&7nearby lake.");
     }
 
     @Override
