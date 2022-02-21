@@ -37,8 +37,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public class Cosmetics
-extends JavaPlugin {
+public class Cosmetics extends JavaPlugin {
     private static Cosmetics instance;
     private static Logger log;
     private static BedWars bedWars;
