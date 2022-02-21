@@ -69,7 +69,7 @@ public class TriumphMessage extends KillMessageCosmetic {
 
     @Override
     public String getBedMessage() {
-        return "{victim} &7was bed &e#{count} &7destroyed by {killer}.";
+        return "{bed} &7was bed &e#{count} &7destroyed by {destroyer}.";
     }
 }
 
