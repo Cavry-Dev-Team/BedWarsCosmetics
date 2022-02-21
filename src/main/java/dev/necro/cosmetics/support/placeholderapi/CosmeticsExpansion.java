@@ -24,7 +24,7 @@ extends PlaceholderExpansion {
 
     @NotNull
     public String getAuthor() {
-        return "Mher Zaqaryan";
+        return "Necro & JektDV";
     }
 
     @NotNull
@@ -120,7 +120,7 @@ extends PlaceholderExpansion {
                     return "NONE";
                 }
                 if (id == 0) {
-                    return "Random Final Kill";
+                    return "Random Final Kill Effect";
                 }
                 return FinalKillCosmetic.getById(id).getDisplayName();
             }
@@ -150,7 +150,7 @@ extends PlaceholderExpansion {
                     return "NONE";
                 }
                 if (id == 0) {
-                    return "Random Kill Message";
+                    return "Random Kill Messages";
                 }
                 return KillMessageCosmetic.getById(id).getDisplayName();
             }
