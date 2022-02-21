@@ -59,7 +59,7 @@ public class FinalKillEffectsMenu extends CosmeticMenu {
                     displayName = item.getItemMeta().getDisplayName();
                 }
 
-                this.player.sendMessage(TextUtil.colorize("&6You Selected &a{cosmetic}&6!".replace("{cosmetic}", displayName)));
+                this.player.sendMessage(TextUtil.colorize("&6You selected &a{cosmetic}&6!".replace("{cosmetic}", displayName)));
                 this.player.playSound(this.player.getLocation(), Sound.NOTE_PLING, 1.0F, 2.0F);
                 this.setMenuItems();
             }
@@ -68,7 +68,7 @@ public class FinalKillEffectsMenu extends CosmeticMenu {
 
     public List<ItemStack> getItems() {
         List<ItemStack> itemStacks = new ArrayList();
-        itemStacks.add((new ItemBuilder(Material.BARRIER)).setDisplayName("&aNONE").setLore(this.getLore(-1)).addTag("id", -1).build());
+        itemStacks.add((new ItemBuilder(Material.BARRIER)).setDisplayName("&aNone").setLore(this.getLore(-1)).addTag("id", -1).build());
         itemStacks.add((new ItemBuilder(Material.ENDER_CHEST)).setDisplayName("&aRandom Final Kill Effect").setLore(this.getLore(0)).addTag("id", 0).build());
 
         for(int i = 1; i <= 41; ++i) {
@@ -110,10 +110,10 @@ public class FinalKillEffectsMenu extends CosmeticMenu {
         lore.add("");
         switch(id) {
             case -1:
-                lore.addAll(Arrays.asList("&7Plays the NONE Final Kill", "&7Effect when you kill", "&7an enemy."));
+                lore.addAll(Arrays.asList("&7Selecting this options disables", "&7your Final Kill Effect."));
                 break;
             case 0:
-                lore.addAll(Arrays.asList("&7Use a random Final Kill", "&7Effect!"));
+                lore.addAll(Arrays.asList("&7Use a random Final Kill &7Effect!"));
                 break;
             default:
                 lore.addAll(effect.getDescription());
