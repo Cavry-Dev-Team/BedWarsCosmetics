@@ -68,7 +68,7 @@ extends BedDestroyCosmetic {
             Pig pig = (Pig)bedLocation.getWorld().spawnEntity(bedLocation.clone().add((double)new Random().nextInt(3), 0.0, (double)new Random().nextInt(3)), EntityType.PIG);
             pig.setVelocity(new Vector(MathUtil.getNegative(0.0, 0.2), 0.0, MathUtil.getNegative(0.0, 0.2)));
             pig.setBaby();
-            pig.setSaddle(true);
+            pig.setSaddle(false);
             pig.setCanPickupItems(false);
             pig.setCustomNameVisible(false);
             pig.setRemoveWhenFarAway(true);
