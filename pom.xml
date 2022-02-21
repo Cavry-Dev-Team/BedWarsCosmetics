@@ -76,10 +76,6 @@
             <url>https://repo.extendedclip.com/content/repositories/placeholderapi/</url>
         </repository>	
         <repository>
-            <id>andrei1058-repo</id>
-            <url>http://repo.andrei1058.com/releases/</url>
-        </repository>
-        <repository>
             <id>everything</id>
             <url>https://repo.citizensnpcs.co/</url>
         </repository>
@@ -137,9 +133,11 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.andrei1058.bedwars</groupId>
-            <artifactId>bedwars-api</artifactId>
-            <version>21.5</version>
+            <groupId>com.bedwars1058.bedwars</groupId>
+            <artifactId>bedwars-plugin</artifactId>
+            <scope>system</scope>
+            <version>22.2</version>
+            <systemPath>${project.basedir}/libs/bedwars1058.jar</systemPath>
         </dependency>
         <dependency>
 	   <groupId>net.citizensnpcs</groupId>
