@@ -49,7 +49,7 @@ extends BedDestroyCosmetic {
 
     @Override
     public List<String> getDescription() {
-        return Arrays.asList("&7Plays the Present Bed", "&7Destroy when you break a", "&7bed.");
+        return Arrays.asList("&7Plays the Present Bed Destroy", "&7when you break a bed.");
     }
 
     @Override
