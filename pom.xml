@@ -83,6 +83,10 @@
             <id>codemc-nms</id>
             <url>https://repo.codemc.io/repository/nms/</url>
         </repository>
+        <repository>
+            <id>andrei1058-repo</id>
+            <url>http://repo.andrei1058.com/releases/</url>
+        </repository>
     </repositories>
 
     <dependencies>
@@ -131,6 +135,11 @@
             <artifactId>placeholderapi</artifactId>
             <version>2.11.1</version>
             <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.andrei1058.bedwars</groupId>
+            <artifactId>bedwars-api</artifactId>
+            <version>22.2</version>
         </dependency>
     </dependencies>
 </project>
