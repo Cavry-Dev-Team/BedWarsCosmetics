@@ -59,6 +59,10 @@
             <id>spigotmc-repo</id>
             <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
         </repository>
+	<repository>
+            <id>andrei1058-repo</id>
+            <url>http://repo.andrei1058.com/snapshots/</url>
+        </repository>
         <repository>
             <id>sonatype</id>
             <url>https://oss.sonatype.org/content/groups/public/</url>
@@ -82,10 +86,6 @@
         <repository>
             <id>codemc-nms</id>
             <url>https://repo.codemc.io/repository/nms/</url>
-        </repository>
-	<repository>
-            <id>andrei1058-repo</id>
-            <url>http://repo.andrei1058.com/snapshots/</url>
         </repository>
     </repositories>
 
