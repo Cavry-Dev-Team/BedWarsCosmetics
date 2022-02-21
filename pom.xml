@@ -140,7 +140,7 @@
             <groupId>com.bedwars1058.bedwars</groupId>
             <artifactId>bedwars-api</artifactId>
             <scope>provided</scope>
-            <version>22.2-SNAPSHOT</version>
+            <version>21.9-SNAPSHOT</version>
         </dependency>
         <dependency>
 	   <groupId>net.citizensnpcs</groupId>
