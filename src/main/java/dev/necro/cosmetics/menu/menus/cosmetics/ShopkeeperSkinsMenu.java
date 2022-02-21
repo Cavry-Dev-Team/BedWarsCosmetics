@@ -59,7 +59,7 @@ public class ShopkeeperSkinsMenu extends CosmeticMenu {
                     displayName = skin.getDisplayName();
                 }
 
-                this.player.sendMessage(TextUtil.colorize("&6You Selected &a{cosmetic}&6!".replace("{cosmetic}", displayName)));
+                this.player.sendMessage(TextUtil.colorize("&6You selected &a{cosmetic}&6!".replace("{cosmetic}", displayName)));
                 this.player.playSound(this.player.getLocation(), Sound.NOTE_PLING, 1.0F, 2.0F);
                 this.setMenuItems();
             }
