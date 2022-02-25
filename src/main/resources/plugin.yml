@@ -1,5 +1,5 @@
 name: BedwarsCosmetics
-version: 0.0.1-SNAPSHOT
+version: 0.0.2-SNAPSHOT
 main: dev.necro.cosmetics.Cosmetics
 authors: [ Necro, JektDV ]
 description: Just an simple bedwars cosmetics plugin
