@@ -1,4 +1,4 @@
-name: BedwarsCosmetics
+name: BedWarsCosmetics
 version: 0.0.2-SNAPSHOT
 main: dev.necro.cosmetics.Cosmetics
 authors: [ Necro, JektDV ]
