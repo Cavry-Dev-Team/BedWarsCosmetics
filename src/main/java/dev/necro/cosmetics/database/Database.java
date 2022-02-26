@@ -49,6 +49,7 @@ public class Database {
         hikariConfig.setPoolName("BedWarsCosmeticsMySQLPool");
         hikariConfig.setMaximumPoolSize(this.poolSize);
         hikariConfig.setMaxLifetime((long)this.maxLifetime * 1000L);
+        hikariConfig.setConnectionTimeout(120000);
         hikariConfig.setJdbcUrl("jdbc:mysql://" + this.host + ":" + this.port + "/" + this.database);
         hikariConfig.setUsername(this.user);
         hikariConfig.setPassword(this.pass);
