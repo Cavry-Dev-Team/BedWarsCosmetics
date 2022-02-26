@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.inventory.ItemStack
- */
 package dev.necro.cosmetics.cosmetics.killMessages;
 
 import java.util.Arrays;
@@ -14,8 +7,7 @@ import dev.necro.cosmetics.api.cosmetics.killMessages.KillMessageCosmetic;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
-public class GloriousMessage
-extends KillMessageCosmetic {
+public class GloriousMessage extends KillMessageCosmetic {
     public GloriousMessage() {
         super(true);
     }
@@ -57,7 +49,7 @@ extends KillMessageCosmetic {
 
     @Override
     public String getVoidMessage() {
-        return "{victim} &7was thrown a &6pit by {killer}.";
+        return "{victim} &7was thrown a &6pit &7by {killer}.";
     }
 
     @Override
