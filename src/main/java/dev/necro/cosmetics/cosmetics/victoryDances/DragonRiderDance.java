@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.entity.EnderDragon
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.Fireball
- *  org.bukkit.entity.Player
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.projectiles.ProjectileSource
- *  org.bukkit.scheduler.BukkitRunnable
- */
 package dev.necro.cosmetics.cosmetics.victoryDances;
 
 import java.util.Arrays;
@@ -31,8 +16,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.projectiles.ProjectileSource;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class DragonRiderDance
-extends VictoryDanceCosmetic {
+public class DragonRiderDance extends VictoryDanceCosmetic {
     @Override
     public String getDisplayName() {
         return "Dragon Rider";
@@ -50,7 +34,7 @@ extends VictoryDanceCosmetic {
 
     @Override
     public int getPrice() {
-        return 999999999;
+        return 999999;
     }
 
     @Override
