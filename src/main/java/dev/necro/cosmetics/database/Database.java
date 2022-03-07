@@ -48,8 +48,7 @@ public class Database {
         HikariConfig hikariConfig = new HikariConfig();
         hikariConfig.setPoolName("BedWarsCosmeticsMySQLPool");
         hikariConfig.setMaximumPoolSize(this.poolSize);
-        hikariConfig.setMaxLifetime((long)this.maxLifetime * 1000L);
-        hikariConfig.setConnectionTimeout(120000);
+        hikariConfig.setMaxLifetime(this.maxLifetime * 1000L);
         hikariConfig.setJdbcUrl("jdbc:mysql://" + this.host + ":" + this.port + "/" + this.database);
         hikariConfig.setUsername(this.user);
         hikariConfig.setPassword(this.pass);
@@ -65,7 +64,7 @@ public class Database {
         hikariConfig.addDataSourceProperty("cachePrepStmts", "true");
         hikariConfig.addDataSourceProperty("prepStmtCacheSize", "275");
         hikariConfig.addDataSourceProperty("prepStmtCacheSqlLimit", "2048");
-        hikariConfig.addDataSourceProperty("socketTimeout", String.valueOf(TimeUnit.SECONDS.toMillis(30L)));
+        hikariConfig.addDataSourceProperty("socketTimeout", String.valueOf(TimeUnit.SECONDS.toMillis(30)));
         this.dataSource = new HikariDataSource(hikariConfig);
         try {
             this.dataSource.getConnection();
