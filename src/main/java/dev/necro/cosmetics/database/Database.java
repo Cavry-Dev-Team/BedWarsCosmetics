@@ -52,6 +52,7 @@ public class Database {
         hikariConfig.setJdbcUrl("jdbc:mysql://" + this.host + ":" + this.port + "/" + this.database);
         hikariConfig.setUsername(this.user);
         hikariConfig.setPassword(this.pass);
+        hikariConfig.setLeakDetectionThreshold(3000);
         hikariConfig.addDataSourceProperty("useSSL", String.valueOf(this.ssl));
         if (!this.certificateVerification) {
             hikariConfig.addDataSourceProperty("verifyServerCertificate", String.valueOf(false));
