@@ -53,6 +53,7 @@ public class Database {
         hikariConfig.setUsername(this.user);
         hikariConfig.setPassword(this.pass);
         hikariConfig.setLeakDetectionThreshold(3000);
+        hikariConfig.setConnectionTimeout(60000);
         hikariConfig.addDataSourceProperty("useSSL", String.valueOf(this.ssl));
         if (!this.certificateVerification) {
             hikariConfig.addDataSourceProperty("verifyServerCertificate", String.valueOf(false));
