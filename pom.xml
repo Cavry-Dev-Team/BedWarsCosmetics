@@ -32,7 +32,7 @@
     <repositories>
 	  <repository>
             <id>maven-public</id>
-            <url>https://repo.codemc.io/</url>
+            <url>https://repo.codemc.io/repository/maven-public/</url>
         </repository>
 	  <repository>
             <id>jitpack.io</id>
@@ -114,8 +114,14 @@
         <dependency>
             <groupId>com.andrei1058.bedwars</groupId>
             <artifactId>bedwars-api</artifactId>
-            <scope>provided</scope>
             <version>22.01</version>
+        </dependency>
+        <dependency>
+            <groupId>com.andrei1058.bedwars</groupId>
+            <artifactId>bedwars-plugin</artifactId>
+            <version>22.01</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}\src\main\resources\bedwars-plugin-22.2.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>net.citizensnpcs</groupId>
