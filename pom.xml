@@ -30,11 +30,16 @@
     </pluginRepositories>	
 
     <repositories>
-	  <repository>
+	<repository>
             <id>maven-public</id>
             <url>https://repo.codemc.io/repository/maven-public/</url>
         </repository>
-	  <repository>
+	<repository>
+            <id>in-project</id>
+            <name>In Project Repo</name>
+            <url>file://${project.basedir}/src/main/resources/libs/</url>
+        </repository>
+	<repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
         </repository>
@@ -120,8 +125,6 @@
             <groupId>com.andrei1058.bedwars</groupId>
             <artifactId>bedwars-plugin</artifactId>
             <version>22.01</version>
-            <scope>system</scope>
-            <systemPath>/src/main/resources/bedwars-plugin-22.2.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>net.citizensnpcs</groupId>
