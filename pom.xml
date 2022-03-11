@@ -121,7 +121,7 @@
             <artifactId>bedwars-plugin</artifactId>
             <version>22.01</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}\src\main\resources\bedwars-plugin-22.2.jar</systemPath>
+            <systemPath>/src/main/resources/bedwars-plugin-22.2.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>net.citizensnpcs</groupId>
