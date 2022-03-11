@@ -31,16 +31,16 @@
 
     <repositories>
 	  <repository>
+            <id>maven-public</id>
+            <url>https://repo.codemc.io/</url>
+        </repository>
+	  <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
         </repository>
         <repository>
             <id>spigotmc-repo</id>
             <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
-        </repository>
-	  <repository>
-            <id>maven-public</id>
-            <url>https://repo.codemc.io</url>
         </repository>
         <repository>
             <id>sonatype</id>
@@ -112,7 +112,7 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.bedwars1058.bedwars</groupId>
+            <groupId>com.andrei1058.bedwars</groupId>
             <artifactId>bedwars-api</artifactId>
             <scope>provided</scope>
             <version>22.01</version>
