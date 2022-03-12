@@ -46,7 +46,7 @@ extends VictoryDanceCosmetic {
 
     @Override
     public int getPrice() {
-        return 9999;
+        return 25000;
     }
 
     @Override
