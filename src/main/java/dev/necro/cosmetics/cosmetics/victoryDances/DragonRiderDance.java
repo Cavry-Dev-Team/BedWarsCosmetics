@@ -34,7 +34,7 @@ public class DragonRiderDance extends VictoryDanceCosmetic {
 
     @Override
     public int getPrice() {
-        return 999999;
+        return 100000;
     }
 
     @Override
