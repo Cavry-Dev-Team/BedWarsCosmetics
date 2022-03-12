@@ -40,15 +40,15 @@ public class Database {
         this.port = yml.getInt("database.port");
         this.ssl = yml.getBoolean("database.ssl");
         this.certificateVerification = yml.getBoolean("database.verify-certificate", true);
-        this.poolSize = yml.getInt("database.pool-size", 10);
-        this.maxLifetime = yml.getInt("database.max-lifetime", 1800);
+        this.poolSize = yml.getInt("database.pool-size", 16);
+        this.maxLifetime = yml.getInt("database.max-lifetime", 69420);
     }
 
     public boolean connect() {
         HikariConfig hikariConfig = new HikariConfig();
         hikariConfig.setPoolName("BedWarsCosmeticsMySQLPool");
         hikariConfig.setMaximumPoolSize(this.poolSize);
-        hikariConfig.setMaxLifetime(this.maxLifetime * 1000L);
+        hikariConfig.setMaxLifetime(this.maxLifetime);
         hikariConfig.setJdbcUrl("jdbc:mysql://" + this.host + ":" + this.port + "/" + this.database);
         hikariConfig.setUsername(this.user);
         hikariConfig.setPassword(this.pass);
