@@ -68,12 +68,12 @@ public abstract class CosmeticMenu extends Menu {
         this.maxPages = (int)Math.ceil((double)((float)this.getItems().size() / (float)this.maxItemsPerPage));
         this.displayPage = this.page + 1;
         if (this.maxPages > this.displayPage) {
-            this.inventory.setItem(53, (new ItemBuilder(Material.ARROW)).setDisplayName("&aNext Page").setLore("&7Go to page " + (this.displayPage + 1)).build());
+            this.inventory.setItem(53, (new ItemBuilder(Material.ARROW)).setDisplayName("&bNext Page").setLore("&7Go to page " + (this.displayPage + 1)).build());
         }
 
-        this.inventory.setItem(48, (new ItemBuilder(Material.ARROW)).setDisplayName("&aGo Back").setLore("&7To My Cosmetics").build());
+        this.inventory.setItem(48, (new ItemBuilder(Material.ARROW)).setDisplayName("&bGo Back").setLore("&7To My Cosmetics").build());
         if (this.displayPage > 1) {
-            this.inventory.setItem(45, (new ItemBuilder(Material.ARROW)).setDisplayName("&aPrevious Page").setLore("&7Go to page " + (this.displayPage - 1)).build());
+            this.inventory.setItem(45, (new ItemBuilder(Material.ARROW)).setDisplayName("&bPrevious Page").setLore("&7Go to page " + (this.displayPage - 1)).build());
         }
 
         this.inventory.setItem(49, (new ItemBuilder(Material.BARRIER)).setDisplayName("&cClose").build());
