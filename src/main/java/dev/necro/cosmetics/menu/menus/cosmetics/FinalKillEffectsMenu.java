@@ -59,7 +59,7 @@ public class FinalKillEffectsMenu extends CosmeticMenu {
                     displayName = item.getItemMeta().getDisplayName();
                 }
 
-                this.player.sendMessage(TextUtil.colorize("&6You selected &a{cosmetic}&6!".replace("{cosmetic}", displayName)));
+                this.player.sendMessage(TextUtil.colorize("&bYou selected &a{cosmetic}&b!".replace("{cosmetic}", displayName)));
                 this.player.playSound(this.player.getLocation(), Sound.NOTE_PLING, 1.0F, 2.0F);
                 this.setMenuItems();
             }
@@ -68,8 +68,8 @@ public class FinalKillEffectsMenu extends CosmeticMenu {
 
     public List<ItemStack> getItems() {
         List<ItemStack> itemStacks = new ArrayList();
-        itemStacks.add((new ItemBuilder(Material.BARRIER)).setDisplayName("&aNone").setLore(this.getLore(-1)).addTag("id", -1).build());
-        itemStacks.add((new ItemBuilder(Material.ENDER_CHEST)).setDisplayName("&aRandom Final Kill Effect").setLore(this.getLore(0)).addTag("id", 0).build());
+        itemStacks.add((new ItemBuilder(Material.BARRIER)).setDisplayName("&bNONE").setLore(this.getLore(-1)).addTag("id", -1).build());
+        itemStacks.add((new ItemBuilder(Material.ENDER_CHEST)).setDisplayName("&bRandom Final Kill Effect").setLore(this.getLore(0)).addTag("id", 0).build());
 
         for(int i = 1; i <= 41; ++i) {
             if (FinalKillCosmetic.getById(i) != null) {
@@ -110,7 +110,7 @@ public class FinalKillEffectsMenu extends CosmeticMenu {
         lore.add("");
         switch(id) {
             case -1:
-                lore.addAll(Arrays.asList("&7Selecting this options disables", "&7your Final Kill Effect."));
+                lore.addAll(Arrays.asList("&7Plays the NONE Final Kill when", "&7you final killed someone."));
                 break;
             case 0:
                 lore.addAll(Arrays.asList("&7Use a random Final Kill &7Effect!"));
@@ -126,14 +126,14 @@ public class FinalKillEffectsMenu extends CosmeticMenu {
 
         if (id != -1 && id != 0) {
             if (effect.getId() == this.playerData.getSelectedCosmetic(CosmeticType.FINAL_KILL)) {
-                lore.addAll(Arrays.asList("", "&aSELECTED!"));
+                lore.addAll(Arrays.asList("", "&aSelected!"));
             } else if (this.playerData.hasEffect(CosmeticType.FINAL_KILL.getId(), id)) {
                 lore.addAll(Arrays.asList("", "&eClick to select!"));
             } else {
                 lore.addAll(Arrays.asList(String.format("&7Cost: &6%s", effect.getFormattedPrice()), "", VaultSupport.getEconomy().getBalance(this.player) >= (double)effect.getPrice() ? "&eClick to purchase!" : "&cYou don't have enough coins!"));
             }
         } else if (id == this.playerData.getSelectedCosmetic(CosmeticType.FINAL_KILL)) {
-            lore.add("&aSELECTED!");
+            lore.add("&aSelected!");
         } else {
             lore.add("&eClick to select!");
         }
