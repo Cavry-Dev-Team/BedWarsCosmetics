@@ -59,7 +59,7 @@ public class ProjectileTrailsMenu extends CosmeticMenu {
                     displayName = item.getItemMeta().getDisplayName();
                 }
 
-                this.player.sendMessage(TextUtil.colorize("&6You selected &a{cosmetic}&6!".replace("{cosmetic}", displayName)));
+                this.player.sendMessage(TextUtil.colorize("&bYou selected &a{cosmetic}&b!".replace("{cosmetic}", displayName)));
                 this.player.playSound(this.player.getLocation(), Sound.NOTE_PLING, 1.0F, 2.0F);
                 this.setMenuItems();
             }
@@ -104,7 +104,7 @@ public class ProjectileTrailsMenu extends CosmeticMenu {
         lore.add("");
         switch(id) {
             case -1:
-                lore.addAll(Arrays.asList("&7Selecting this option disables", "&7your Projectile Trail."));
+                lore.addAll(Arrays.asList("&7Plays the NONE Projectile trail" , "&7when you shooting."));
                 break;
             case 0:
                 lore.add("&7Use a random Projectile Trail!");
@@ -120,14 +120,14 @@ public class ProjectileTrailsMenu extends CosmeticMenu {
 
         if (id != -1 && id != 0) {
             if (effect.getId() == this.playerData.getSelectedCosmetic(CosmeticType.PROJECTILE_TRAIL.getId())) {
-                lore.addAll(Arrays.asList("", "&aSELECTED!"));
+                lore.addAll(Arrays.asList("", "&aSelected!"));
             } else if (this.playerData.hasEffect(CosmeticType.PROJECTILE_TRAIL.getId(), id)) {
                 lore.addAll(Arrays.asList("", "&eClick to select!"));
             } else {
                 lore.addAll(Arrays.asList(String.format("&7Cost: &6%s", effect.getFormattedPrice()), "", VaultSupport.getEconomy().getBalance(this.player) >= (double)effect.getPrice() ? "&eClick to purchase!" : "&cYou don't have enough coins!"));
             }
         } else if (id == this.playerData.getSelectedCosmetic(CosmeticType.PROJECTILE_TRAIL.getId())) {
-            lore.add("&aSELECTED!");
+            lore.add("&aSelected!");
         } else {
             lore.add("&eClick to select!");
         }
