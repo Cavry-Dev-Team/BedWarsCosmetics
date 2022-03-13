@@ -22,8 +22,7 @@
 	
     <pluginRepositories>
         <pluginRepository>
-            <!-- This is a temporary reference as the Maven Shade plugin
-                that supports Java 17 is not released yet -->
+            <!-- This is a temporary reference as the Maven Shade plugin that supports Java 17 is not released yet -->
             <id>maven-snapshots</id>
             <url>https://repository.apache.org/content/repositories/snapshots/</url>
         </pluginRepository>
@@ -114,11 +113,6 @@
             <artifactId>placeholderapi</artifactId>
             <version>2.11.1</version>
             <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.andrei1058.bedwars</groupId>
-            <artifactId>bedwars-api</artifactId>
-            <version>22.01</version>
         </dependency>
         <dependency>
             <groupId>com.andrei1058.bedwars</groupId>
