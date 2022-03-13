@@ -136,6 +136,9 @@
 		    <include>config.yml</include>
 	            <include>pictures/**/*.*</include>
                 </includes>
+		<excludes>
+		    <exclude>libs/**</exclude>
+		</excludes>
             </resource>
         </resources>
         <plugins>
