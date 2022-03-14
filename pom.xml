@@ -29,10 +29,6 @@
     </pluginRepositories>	
 
     <repositories>
-        <repository>
-            <id>in-project</id>
-            <url>file://${project.basedir}/src/main/resources/libs/</url>
-        </repository>
 	<repository>
             <id>maven-public</id>
             <url>https://repo.codemc.io/repository/maven-public/</url>
