@@ -5,8 +5,8 @@ database:
   username: "root"
   password: "root"
   ssl: false
-  pool-size: 10
-  max-lifetime: 1800
+  pool-size: 16
+  max-lifetime: 69420
 
 back-command: "none"
 lobby-server: false
