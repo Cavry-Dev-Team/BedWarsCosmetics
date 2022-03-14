@@ -158,6 +158,10 @@
                             <pattern>com.github.johnnyjayjay.spigotmaps</pattern>
                             <shadedPattern>dev.necro.cosmetics.libs.spigotmaps</shadedPattern>
                         </relocation>
+			<relocation>
+                            <pattern>com.madgag.gif.fmsware</pattern>
+                            <shadedPattern>dev.necro.cosmetics.libs.fmsware</shadedPattern>
+                        </relocation>
                     </relocations>
                 </configuration>
                 <executions>
