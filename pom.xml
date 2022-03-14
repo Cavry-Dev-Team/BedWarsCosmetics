@@ -118,6 +118,8 @@
             <groupId>com.andrei1058.bedwars</groupId>
             <artifactId>bedwars-plugin</artifactId>
             <version>22.01</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/libs/bedwars-plugin-22.01.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>net.citizensnpcs</groupId>
