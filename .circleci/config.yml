@@ -23,7 +23,7 @@ jobs:
           name: Build
           command: mvn clean install
       - store_artifacts:
-          path: target/BedWarsCosmetics-0.0.3-SNAPSHOT.jar
+          path: target/BedWarsCosmetics-0.0.4-SNAPSHOT.jar
       # Then run your tests!
 
 # Invoke jobs via workflows
