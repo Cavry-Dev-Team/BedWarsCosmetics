@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- */
 package dev.necro.cosmetics.api.cosmetics.finalKill;
 
 import java.util.HashSet;

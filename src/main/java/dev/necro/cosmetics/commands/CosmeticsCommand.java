@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 public class CosmeticsCommand implements CommandExecutor {
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (!(sender instanceof Player)) {
+            sender.sendMessage(TextUtil.colorize("&cThis command is only for players!"));
             return true;
         }
         Player player = (Player)sender;

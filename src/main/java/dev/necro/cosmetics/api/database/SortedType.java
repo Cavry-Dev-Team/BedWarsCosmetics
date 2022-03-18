@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- */
 package dev.necro.cosmetics.api.database;
 
 public enum SortedType {
