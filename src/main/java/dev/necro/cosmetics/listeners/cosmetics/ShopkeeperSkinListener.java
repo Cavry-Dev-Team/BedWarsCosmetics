@@ -27,7 +27,6 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
-import org.bukkit.event.entity.EntityEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -52,13 +51,6 @@ public class ShopkeeperSkinListener implements Listener {
         }
         Cosmetics.getNpcs(e.getArena()).stream().filter(Objects::nonNull).forEach(NPC::destroy);
         Cosmetics.removeNpcs(e.getArena());
-    }
-
-    @EventHandler
-    public void onEndermanTeleport(EntityTeleportEvent e) {
-        if (e.getEntity() instanceof Enderman) {
-        e.setCancelled(true);
-        }
     }
 
     @EventHandler(priority=EventPriority.HIGHEST)

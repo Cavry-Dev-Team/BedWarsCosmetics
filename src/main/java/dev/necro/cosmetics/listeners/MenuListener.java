@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Material
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.Listener
- *  org.bukkit.event.inventory.InventoryClickEvent
- *  org.bukkit.inventory.InventoryHolder
- */
 package dev.necro.cosmetics.listeners;
 
 import dev.necro.cosmetics.menu.Menu;
@@ -16,9 +6,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.event.entity.EntityEvent;
 
-public class MenuListener
-implements Listener {
+public class MenuListener implements Listener {
     @EventHandler
     public void onMenuClick(InventoryClickEvent e) {
         InventoryHolder holder = e.getInventory().getHolder();
@@ -30,6 +20,13 @@ implements Listener {
             return;
         }
         ((Menu)holder).handleMenu(e);
+    }
+
+    @EventHandler
+    public void onEndermanTeleport(EntityTeleportEvent e) {
+        if (e.getEntity() instanceof Enderman) {
+        e.setCancelled(true);
+        }
     }
 }
 
