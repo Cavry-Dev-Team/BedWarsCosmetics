@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  com.andrei1058.bedwars.api.arena.GameState
- *  com.andrei1058.bedwars.api.arena.IArena
- *  com.andrei1058.bedwars.api.arena.team.ITeam
- *  com.andrei1058.bedwars.api.events.gameplay.GameStateChangeEvent
- *  com.andrei1058.bedwars.shop.ShopManager
- *  com.andrei1058.bedwars.shop.quickbuy.PlayerQuickBuyCache
- *  com.andrei1058.bedwars.upgrades.UpgradesManager
- *  net.citizensnpcs.api.event.NPCRightClickEvent
- *  net.citizensnpcs.api.npc.NPC
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.World
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.Player
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.plugin.Plugin
- */
 package dev.necro.cosmetics.listeners.cosmetics;
 
 import com.andrei1058.bedwars.api.arena.GameState;
@@ -51,14 +27,14 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
+import org.bukkit.event.entity.EntityEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 
-public class ShopkeeperSkinListener
-implements Listener {
+public class ShopkeeperSkinListener implements Listener {
     private final Random r = new Random();
 
     @EventHandler(priority=EventPriority.HIGHEST)
@@ -76,6 +52,13 @@ implements Listener {
         }
         Cosmetics.getNpcs(e.getArena()).stream().filter(Objects::nonNull).forEach(NPC::destroy);
         Cosmetics.removeNpcs(e.getArena());
+    }
+
+    @EventHandler
+    public void onEndermanTeleport(EntityTeleportEvent e) {
+        if (e.getEntity() instanceof Enderman) {
+        e.setCancelled(true);
+        }
     }
 
     @EventHandler(priority=EventPriority.HIGHEST)
