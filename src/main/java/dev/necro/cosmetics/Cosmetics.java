@@ -66,7 +66,7 @@ public class Cosmetics extends JavaPlugin {
             this.getLogger().info("Can't connect to MySQL database, this add-on now will disable.");
             this.setEnabled(false);
         }
-        Arrays.asList(new ConnectionsListener(), new MenuListener(), new WorldLoadListener(), new onEndermanTeleport()).forEach(l -> Bukkit.getPluginManager().registerEvents(l, (Plugin)this));
+        Arrays.asList(new ConnectionsListener(), new MenuListener(), new WorldLoadListener()).forEach(l -> Bukkit.getPluginManager().registerEvents(l, (Plugin)this));
         if (!Cosmetics.isLobby()) {
             bedWars = (BedWars)Bukkit.getServicesManager().getRegistration(BedWars.class).getProvider();
             Arrays.asList(new BedDestroyListener(), new FinalKillListener(), new VictoryDanceListener(), new SprayListener(), new DeathCryListener(), new KillMessagesListener(), new ProjectileTrailListener(), new ShopkeeperSkinListener()).forEach(l -> Bukkit.getPluginManager().registerEvents(l, (Plugin)this));
