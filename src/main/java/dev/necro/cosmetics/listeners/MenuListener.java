@@ -8,6 +8,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.event.entity.EntityTeleportEvent;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 
 public class MenuListener implements Listener {
     @EventHandler
