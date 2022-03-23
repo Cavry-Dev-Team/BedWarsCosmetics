@@ -23,7 +23,9 @@ public class ConnectionsListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
         Player player = e.getPlayer();
-        Cosmetics.getDb().saveData(Cosmetics.getPlayerData(player));
+        Bukkit.getScheduler().runTaskLater(Cosmetics.getInstance(), () -> {
+           Cosmetics.getDb().saveData(Cosmetics.getPlayerData(player));
+        }, 20L);
     }
 }
 
