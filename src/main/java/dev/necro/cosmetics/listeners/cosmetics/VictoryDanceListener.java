@@ -1,24 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  com.andrei1058.bedwars.api.events.gameplay.GameEndEvent
- *  org.bukkit.Bukkit
- *  org.bukkit.Material
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.Player
- *  org.bukkit.entity.Wither
- *  org.bukkit.entity.WitherSkull
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.Listener
- *  org.bukkit.event.block.Action
- *  org.bukkit.event.entity.EntityDamageEvent
- *  org.bukkit.event.entity.EntityTargetLivingEntityEvent
- *  org.bukkit.event.player.PlayerInteractEvent
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.projectiles.ProjectileSource
- *  org.spigotmc.event.entity.EntityDismountEvent
- */
 package dev.necro.cosmetics.listeners.cosmetics;
 
 import com.andrei1058.bedwars.api.events.gameplay.GameEndEvent;
@@ -52,8 +31,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.projectiles.ProjectileSource;
 import org.spigotmc.event.entity.EntityDismountEvent;
 
-public class VictoryDanceListener
-implements Listener {
+public class VictoryDanceListener implements Listener {
     private List<UUID> players = new ArrayList<UUID>();
 
     @EventHandler
@@ -84,6 +62,9 @@ implements Listener {
                 if (e.getEntity().getVehicle() == null) break;
                 if (e.getEntity().getVehicle().getType() == EntityType.WITHER) {
                     e.setCancelled(true);
+                }
+                if (e.getEntity().getVehicle().getType() == EntityType.ENDER_DRAGON) {
+                    e.setCancelled(true)
                 }
                 if (!this.players.contains(e.getEntity().getUniqueId())) break;
                 e.setCancelled(true);
