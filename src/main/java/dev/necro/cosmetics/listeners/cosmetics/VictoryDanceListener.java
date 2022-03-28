@@ -64,7 +64,7 @@ public class VictoryDanceListener implements Listener {
                     e.setCancelled(true);
                 }
                 if (e.getEntity().getVehicle().getType() == EntityType.ENDER_DRAGON) {
-                    e.setCancelled(true)
+                    e.setCancelled(true);
                 }
                 if (!this.players.contains(e.getEntity().getUniqueId())) break;
                 e.setCancelled(true);
