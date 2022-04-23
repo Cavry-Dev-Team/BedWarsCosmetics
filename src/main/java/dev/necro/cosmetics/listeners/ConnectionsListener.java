@@ -13,11 +13,11 @@ public class ConnectionsListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         Player player = e.getPlayer();
-        Bukkit.getScheduler().runTaskLater(Cosmetics.getInstance(), () -> {
+        Bukkit.getScheduler().runTaskAsynchronously(Cosmetics.getInstance(), () -> {
            PlayerData playerData = Cosmetics.getDb().fetchData(player.getUniqueId());
            playerData.setName(player.getName());
            Cosmetics.addPlayerData(player, playerData);
-        }, 30L);
+        });
     }
 
     @EventHandler
