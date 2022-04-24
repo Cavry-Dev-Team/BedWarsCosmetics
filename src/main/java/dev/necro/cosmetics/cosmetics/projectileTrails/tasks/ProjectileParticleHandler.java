@@ -3,6 +3,7 @@ package dev.necro.cosmetics.cosmetics.projectileTrails.tasks;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Objects;
 import dev.necro.cosmetics.api.cosmetics.projectileTrails.ProjectileTrailCosmetic;
 import org.bukkit.entity.Projectile;
 import org.bukkit.plugin.Plugin;

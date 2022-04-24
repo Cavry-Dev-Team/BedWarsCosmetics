@@ -2,6 +2,7 @@ package dev.necro.cosmetics.cosmetics.finalKillEffects;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 import dev.necro.cosmetics.Cosmetics;
 import dev.necro.cosmetics.api.cosmetics.CosmeticRarity;
@@ -12,7 +13,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
+import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.util.Vector;
 
 public class PumpkinPopperEffect
