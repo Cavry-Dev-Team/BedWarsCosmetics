@@ -70,9 +70,8 @@ public class KillMessagesListener implements Listener {
                                 message = message + " &b&lFINAL KILL!";
                             }
 
-                            e.setMessage((player) -> {
-                                return TextUtil.colorize(message);
-                            });
+                            String finalMessage = message;
+                            e.setMessage(player -> TextUtil.colorize(finalMessage));
                         }
                     }
                 }
@@ -119,4 +118,3 @@ public class KillMessagesListener implements Listener {
         return a.getTeam(p).getColor().chat() + p.getName();
     }
 }
- 
