@@ -7,6 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
+import java.util.Iterator;
 
 import dev.necro.cosmetics.api.cosmetics.CosmeticType;
 import dev.necro.cosmetics.api.cosmetics.victoryDances.VictoryDanceCosmetic;
