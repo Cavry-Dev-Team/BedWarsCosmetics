@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Projectile
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.scheduler.BukkitRunnable
- */
 package dev.necro.cosmetics.cosmetics.projectileTrails.tasks;
 
 import java.util.ArrayList;
@@ -16,24 +8,26 @@ import org.bukkit.entity.Projectile;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class ProjectileParticleHandler
-extends BukkitRunnable {
+public class ProjectileParticleHandler extends BukkitRunnable {
     private final LinkedHashMap<Projectile, ProjectileTrailCosmetic> projectilesMap = new LinkedHashMap();
-    private final List<Projectile> toRemove = new ArrayList<Projectile>();
+    private final List<Projectile> toRemove = new ArrayList();
 
     public void run() {
-        if (this.projectilesMap.isEmpty()) {
-            return;
+        if (!this.projectilesMap.isEmpty()) {
+            this.projectilesMap.forEach((p, c) -> {
+                if (!p.isDead() && !p.doesBounce()) {
+                    c.play(p);
+                } else {
+                    this.toRemove.add(p);
+                }
+
+            });
+            List var10000 = this.toRemove;
+            LinkedHashMap var10001 = this.projectilesMap;
+            Objects.requireNonNull(var10001);
+            var10000.forEach(var10001::remove);
+            this.toRemove.clear();
         }
-        this.projectilesMap.forEach((p, c) -> {
-            if (p.isDead() || p.doesBounce()) {
-                this.toRemove.add((Projectile)p);
-            } else {
-                c.play((Projectile)p);
-            }
-        });
-        this.toRemove.forEach(this.projectilesMap::remove);
-        this.toRemove.clear();
     }
 
     public void add(Projectile p, ProjectileTrailCosmetic c) {
@@ -41,11 +35,12 @@ extends BukkitRunnable {
     }
 
     public void remove(Projectile p) {
-        this.projectilesMap.remove((Object)p);
+        this.projectilesMap.remove(p);
     }
 
     public void start(Plugin p) {
         this.runTaskTimer(p, 0L, 1L);
     }
 }
+ 
 

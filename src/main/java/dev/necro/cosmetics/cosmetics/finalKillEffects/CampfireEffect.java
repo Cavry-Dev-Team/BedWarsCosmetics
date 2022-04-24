@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  net.minecraft.server.v1_8_R3.EnumParticle
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.entity.ArmorStand
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.scheduler.BukkitRunnable
- *  org.bukkit.util.EulerAngle
- */
 package dev.necro.cosmetics.cosmetics.finalKillEffects;
 
 import java.util.ArrayList;

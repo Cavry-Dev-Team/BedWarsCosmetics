@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.entity.Item
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.util.Vector
- */
 package dev.necro.cosmetics.cosmetics.finalKillEffects;
 
 import java.util.Arrays;
@@ -67,10 +55,13 @@ extends FinalKillCosmetic {
     }
 
     public void drop(Location location) {
-        Item item = location.getWorld().dropItemNaturally(location, new ItemStack(new Random().nextBoolean() ? Material.PUMPKIN : Material.PUMPKIN_PIE));
+        Item item = location.getWorld().dropItemNaturally(location, new ItemStack((new Random()).nextBoolean() ? Material.PUMPKIN : Material.PUMPKIN_PIE));
         item.setPickupDelay(Integer.MAX_VALUE);
-        item.setVelocity(new Vector(MathUtil.getNegative(0.0, 0.2), 0.4, MathUtil.getNegative(0.0, 0.2)));
-        Bukkit.getScheduler().runTaskLater((Plugin)Cosmetics.getInstance(), ((Item)item)::remove, 70L);
+        item.setVelocity(new Vector(MathUtil.getNegative(0.0D, 0.2D), 0.4D, MathUtil.getNegative(0.0D, 0.2D)));
+        BukkitScheduler var10000 = Bukkit.getScheduler();
+        Cosmetics var10001 = Cosmetics.getInstance();
+        Objects.requireNonNull(item);
+        var10000.runTaskLater(var10001, item::remove, 70L);
     }
 }
 

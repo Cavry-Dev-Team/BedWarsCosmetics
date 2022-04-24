@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.inventory.ItemStack
- */
 package dev.necro.cosmetics.cosmetics.finalKillEffects;
 
 import java.util.Arrays;
