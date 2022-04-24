@@ -70,6 +70,6 @@ extends FinalKillCosmetic {
         Cosmetics var10001 = Cosmetics.getInstance();
         Objects.requireNonNull(item);
         var10000.runTaskLater(var10001, item::remove, 40L);
-    
+    }
 }
 
