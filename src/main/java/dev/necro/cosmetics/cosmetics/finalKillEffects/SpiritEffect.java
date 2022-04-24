@@ -1,19 +1,8 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.Wolf
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- */
 package dev.necro.cosmetics.cosmetics.finalKillEffects;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import dev.necro.cosmetics.Cosmetics;
 import dev.necro.cosmetics.api.cosmetics.CosmeticRarity;
 import dev.necro.cosmetics.api.cosmetics.finalKill.FinalKillCosmetic;
@@ -24,6 +13,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Wolf;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.scheduler.BukkitScheduler;
 
 public class SpiritEffect
 extends FinalKillCosmetic {
@@ -60,7 +50,10 @@ extends FinalKillCosmetic {
     @Override
     public void runEffect(Location location) {
         Wolf wolf = (Wolf)location.getWorld().spawnEntity(location, EntityType.WOLF);
-        Bukkit.getScheduler().runTaskLater((Plugin)Cosmetics.getInstance(), ((Wolf)wolf)::remove, 120L);
+        BukkitScheduler var10000 = Bukkit.getScheduler();
+        Cosmetics var10001 = Cosmetics.getInstance();
+        Objects.requireNonNull(wolf);
+        var10000.runTaskLater(var10001, wolf::remove, 120L);
     }
 }
 

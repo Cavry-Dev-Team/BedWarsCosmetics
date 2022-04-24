@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  com.andrei1058.bedwars.api.events.player.PlayerKillEvent
- *  org.bukkit.entity.TNTPrimed
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.Listener
- *  org.bukkit.event.entity.EntityExplodeEvent
- */
 package dev.necro.cosmetics.listeners.cosmetics;
 
 import com.andrei1058.bedwars.api.events.player.PlayerKillEvent;
@@ -24,40 +14,38 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityExplodeEvent;
 
-public class FinalKillListener
-implements Listener {
+public class FinalKillListener implements Listener {
     @EventHandler
     public void onFinalKill(PlayerKillEvent e) {
-        if (!e.getCause().isFinalKill()) {
-            return;
-        }
-        PlayerData pd = Cosmetics.getPlayerData(e.getKiller());
-        int id = pd.getSelectedCosmetic(CosmeticType.FINAL_KILL);
-        if (id == -1) {
-            return;
-        }
-        if (id == 0) {
-            LinkedList indexes = new LinkedList();
-            pd.getOwnedCosmetics().entrySet().stream().filter(m -> ((Integer)m.getKey()).equals(CosmeticType.FINAL_KILL.getId())).forEach(map -> indexes.addAll((Collection)map.getValue()));
-            if (indexes.isEmpty()) {
-                return;
+        if (e.getCause().isFinalKill()) {
+            PlayerData pd = Cosmetics.getPlayerData(e.getKiller());
+            int id = pd.getSelectedCosmetic(CosmeticType.FINAL_KILL);
+            if (id != -1) {
+                if (id == 0) {
+                    LinkedList<Integer> indexes = new LinkedList();
+                    pd.getOwnedCosmetics().entrySet().stream().filter((m) -> {
+                        return ((Integer)m.getKey()).equals(CosmeticType.FINAL_KILL.getId());
+                    }).forEach((map) -> {
+                        indexes.addAll((Collection)map.getValue());
+                    });
+                    if (!indexes.isEmpty()) {
+                        int randIndex = (Integer)indexes.get((new Random()).nextInt(indexes.size()));
+                        FinalKillCosmetic.getById((Integer)indexes.get(randIndex)).runEffect(e.getVictim().getLocation());
+                    }
+                } else {
+                    FinalKillCosmetic.getById(id).runEffect(e.getVictim().getLocation());
+                }
             }
-            int randIndex = (Integer)indexes.get(new Random().nextInt(indexes.size()));
-            FinalKillCosmetic.getById((Integer)indexes.get(randIndex)).runEffect(e.getVictim().getLocation());
-            return;
         }
-        FinalKillCosmetic.getById(id).runEffect(e.getVictim().getLocation());
     }
 
     @EventHandler
     public void onExplode(EntityExplodeEvent e) {
-        if (!(e.getEntity() instanceof TNTPrimed)) {
-            return;
+        if (e.getEntity() instanceof TNTPrimed) {
+            if (e.getEntity().hasMetadata("FinalKillEffect")) {
+                e.setCancelled(true);
+            }
         }
-        if (!e.getEntity().hasMetadata("FinalKillEffect")) {
-            return;
-        }
-        e.setCancelled(true);
     }
 }
-
+ 

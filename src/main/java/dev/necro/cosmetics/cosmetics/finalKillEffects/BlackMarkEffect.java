@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  net.minecraft.server.v1_8_R3.EnumParticle
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.Sound
- *  org.bukkit.inventory.ItemStack
- */
 package dev.necro.cosmetics.cosmetics.finalKillEffects;
 
 import java.util.Arrays;

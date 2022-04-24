@@ -36,51 +36,80 @@ import org.bukkit.plugin.Plugin;
 public class ShopkeeperSkinListener implements Listener {
     private final Random r = new Random();
 
-    @EventHandler(priority=EventPriority.HIGHEST)
+    @EventHandler(
+        priority = EventPriority.HIGHEST
+    )
     public void onGameStart(GameStateChangeEvent e) {
-        if (e.getNewState() != GameState.playing) {
-            return;
+        if (e.getNewState() == GameState.playing) {
+            Bukkit.getScheduler().runTaskLater(Cosmetics.getInstance(), () -> {
+                e.getArena().getTeams().forEach(this::spawnNpc);
+            }, 22L);
         }
-        Bukkit.getScheduler().runTaskLater((Plugin)Cosmetics.getInstance(), () -> e.getArena().getTeams().forEach(this::spawnNpc), 22L);
     }
 
     @EventHandler
     public void onRestart(GameStateChangeEvent e) {
-        if (e.getNewState() != GameState.restarting) {
-            return;
+        if (e.getNewState() == GameState.restarting) {
+            Cosmetics.getNpcs(e.getArena()).stream().filter(Objects::nonNull).forEach(NPC::destroy);
+            Cosmetics.removeNpcs(e.getArena());
         }
-        Cosmetics.getNpcs(e.getArena()).stream().filter(Objects::nonNull).forEach(NPC::destroy);
-        Cosmetics.removeNpcs(e.getArena());
     }
 
-    @EventHandler(priority=EventPriority.HIGHEST)
+    @EventHandler(
+        priority = EventPriority.HIGHEST
+    )
     public void onShopkeeperClick(NPCRightClickEvent e) {
         Player p = e.getClicker();
         IArena a = Cosmetics.getBedWars().getArenaUtil().getArenaByPlayer(p);
-        if (a == null) {
-            return;
-        }
-        if (e.getNPC().getEntity().hasMetadata("BedwarsShop")) {
-            ShopManager.shop.open(p, PlayerQuickBuyCache.getQuickBuyCache((UUID)p.getUniqueId()), true);
-        } else if (e.getNPC().getEntity().hasMetadata("BedwarsUpgrades")) {
-            UpgradesManager.getMenuForArena((IArena)a).open(p);
+        if (a != null) {
+            if (e.getNPC().getEntity().hasMetadata("BedwarsShop")) {
+                ShopManager.shop.open(p, PlayerQuickBuyCache.getQuickBuyCache(p.getUniqueId()), true);
+            } else if (e.getNPC().getEntity().hasMetadata("BedwarsUpgrades")) {
+                UpgradesManager.getMenuForArena(a).open(p);
+            }
+
         }
     }
 
     private void spawnNpc(ITeam t) {
-        List<Integer> owned;
-        Player p;
-        PlayerData pd;
-        int id;
         IArena a = t.getArena();
         World w = a.getWorld();
-        ShopkeeperSkinCosmetic c = t.getMembers().isEmpty() ? ShopkeeperSkinCosmetic.getById(-1) : ((id = (pd = Cosmetics.getPlayerData(p = t.getMembers().size() == 1 ? (Player)t.getMembers().get(0) : (Player)t.getMembers().get(this.r.nextInt(t.getMembers().size())))).getSelectedCosmetic(CosmeticType.SHOPKEEPER_SKIN)) == 0 ? ((owned = pd.getOwnedCosmetics(CosmeticType.SHOPKEEPER_SKIN)).isEmpty() ? ShopkeeperSkinCosmetic.getById(-1) : ShopkeeperSkinCosmetic.getById(owned.get(this.r.nextInt(owned.size())))) : ShopkeeperSkinCosmetic.getById(id));
-        Arrays.asList(new Location[]{t.getShop(), t.getTeamUpgrades()}).forEach(l -> w.getNearbyEntities(l, 1.0, 3.0, 1.0).stream().filter(en -> en.getType() == EntityType.VILLAGER || en.getType() == EntityType.ARMOR_STAND).forEach(Entity::remove));
+        ShopkeeperSkinCosmetic c;
+        if (t.getMembers().isEmpty()) {
+            c = ShopkeeperSkinCosmetic.getById(-1);
+        } else {
+            Player p;
+            if (t.getMembers().size() == 1) {
+                p = (Player)t.getMembers().get(0);
+            } else {
+                p = (Player)t.getMembers().get(this.r.nextInt(t.getMembers().size()));
+            }
+
+            PlayerData pd = Cosmetics.getPlayerData(p);
+            int id = pd.getSelectedCosmetic(CosmeticType.SHOPKEEPER_SKIN);
+            if (id == 0) {
+                List<Integer> owned = pd.getOwnedCosmetics(CosmeticType.SHOPKEEPER_SKIN);
+                if (owned.isEmpty()) {
+                    c = ShopkeeperSkinCosmetic.getById(-1);
+                } else {
+                    c = ShopkeeperSkinCosmetic.getById((Integer)owned.get(this.r.nextInt(owned.size())));
+                }
+            } else {
+                c = ShopkeeperSkinCosmetic.getById(id);
+            }
+        }
+
+        Arrays.asList(t.getShop(), t.getTeamUpgrades()).forEach((l) -> {
+            w.getNearbyEntities(l, 1.0D, 3.0D, 1.0D).stream().filter((en) -> {
+                return en.getType() == EntityType.VILLAGER || en.getType() == EntityType.ARMOR_STAND;
+            }).forEach(Entity::remove);
+        });
         if (c instanceof ShopkeeperPlayerSkin) {
             ((ShopkeeperPlayerSkin)c).spawn(t.getShop(), t.getTeamUpgrades(), NPCData.getSkinInformation((Player)t.getMembers().get(0)));
         } else {
             c.spawn(t.getShop(), t.getTeamUpgrades());
         }
+
         Cosmetics.addNpc(a, c.getShop(), c.getUpgrades());
         CitizensUtil.addHolo(c.getShop(), "&bITEM SHOP");
         CitizensUtil.addHolo(c.getUpgrades(), "&bUPGRADES", a.getMaxInTeam() > 1 ? "&bTEAM" : "&bSOLO");
@@ -90,4 +119,5 @@ public class ShopkeeperSkinListener implements Listener {
         CitizensUtil.addShopkeeperSettings(c.getUpgrades());
     }
 }
+ 
 

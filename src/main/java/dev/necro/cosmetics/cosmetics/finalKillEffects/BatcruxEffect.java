@@ -64,13 +64,15 @@ extends FinalKillCosmetic {
 
     @Override
     public void runEffect(Location location) {
-        final ArrayList<Entity> bats = new ArrayList<Entity>();
-        location.add(0.0, 2.0, 0.0);
-        for (int i = 0; i < 7; ++i) {
+        final List<Entity> bats = new ArrayList();
+        location.add(0.0D, 2.0D, 0.0D);
+
+        for(int i = 0; i < 7; ++i) {
             Entity bat = location.getWorld().spawnEntity(location, EntityType.BAT);
             bats.add(bat);
         }
-        new BukkitRunnable(){
+
+        (new BukkitRunnable() {
             int i = 200;
 
             public void run() {
@@ -78,12 +80,14 @@ extends FinalKillCosmetic {
                     this.cancel();
                     bats.forEach(Entity::remove);
                     bats.clear();
-                    return;
+                } else {
+                    bats.forEach((bat) -> {
+                        (new ParticleBuilder(bat.getLocation(), EnumParticle.SMOKE_NORMAL)).play();
+                    });
+                    --this.i;
                 }
-                bats.forEach(bat -> new ParticleBuilder(bat.getLocation(), EnumParticle.SMOKE_NORMAL).play());
-                --this.i;
             }
-        }.runTaskTimer((Plugin)Cosmetics.getInstance(), 0L, 1L);
+        }).runTaskTimer(Cosmetics.getInstance(), 0L, 1L);
     }
 }
 

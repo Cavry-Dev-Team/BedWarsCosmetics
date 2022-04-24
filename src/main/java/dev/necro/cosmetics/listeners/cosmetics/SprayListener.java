@@ -1,28 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  com.andrei1058.bedwars.api.BedWars$ArenaUtil
- *  com.andrei1058.bedwars.api.arena.GameState
- *  com.andrei1058.bedwars.api.arena.IArena
- *  com.andrei1058.bedwars.api.events.gameplay.GameStateChangeEvent
- *  net.minecraft.server.v1_8_R3.EnumParticle
- *  org.bukkit.Location
- *  org.bukkit.Sound
- *  org.bukkit.entity.ArmorStand
- *  org.bukkit.entity.Entity
- *  org.bukkit.entity.EntityType
- *  org.bukkit.entity.ItemFrame
- *  org.bukkit.entity.Player
- *  org.bukkit.event.EventHandler
- *  org.bukkit.event.EventPriority
- *  org.bukkit.event.Listener
- *  org.bukkit.event.hanging.HangingBreakEvent
- *  org.bukkit.event.player.PlayerInteractEntityEvent
- *  org.bukkit.metadata.FixedMetadataValue
- *  org.bukkit.metadata.MetadataValue
- *  org.bukkit.plugin.Plugin
- */
 package dev.necro.cosmetics.listeners.cosmetics;
 
 import com.andrei1058.bedwars.api.BedWars;
@@ -57,50 +32,50 @@ import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.metadata.MetadataValue;
 import org.bukkit.plugin.Plugin;
 
-public class SprayListener
-implements Listener {
+public class SprayListener implements Listener {
     private final HashMap<Player, Long> cooldownMap = new HashMap();
 
     @EventHandler
     public void onSpray(PlayerInteractEntityEvent e) {
-        if (!(e.getRightClicked() instanceof ItemFrame)) {
-            return;
-        }
-        Player player = e.getPlayer();
-        if (Cosmetics.isLobby()) {
-            return;
-        }
-        BedWars.ArenaUtil au = Cosmetics.getBedWars().getArenaUtil();
-        if (!au.isPlaying(player)) {
-            return;
-        }
-        if (au.getArenaByPlayer(player).isSpectator(player.getUniqueId())) {
-            return;
-        }
-        PlayerData pd = Cosmetics.getPlayerData(player);
-        e.setCancelled(true);
-        if (this.cooldownMap.containsKey((Object)player) && System.currentTimeMillis() < this.cooldownMap.get((Object)player)) {
-            player.sendMessage(TextUtil.colorize("&cYou must wait 2 seconds between spray uses!"));
-            player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0f, 1.0f);
-            return;
-        }
-        this.cooldownMap.put(player, System.currentTimeMillis() + 2000L);
-        ItemFrame frame = (ItemFrame)e.getRightClicked();
-        int id = pd.getSelectedCosmetic(CosmeticType.SPRAY);
-        if (id == 0) {
-            LinkedList indexes = new LinkedList();
-            pd.getOwnedCosmetics().entrySet().stream().filter(m -> ((Integer)m.getKey()).equals(CosmeticType.SPRAY.getId())).forEach(map -> indexes.addAll((Collection)map.getValue()));
-            if (indexes.isEmpty()) {
-                return;
+        if (e.getRightClicked() instanceof ItemFrame) {
+            Player player = e.getPlayer();
+            if (!Cosmetics.isLobby()) {
+                ArenaUtil au = Cosmetics.getBedWars().getArenaUtil();
+                if (au.isPlaying(player)) {
+                    if (!au.getArenaByPlayer(player).isSpectator(player.getUniqueId())) {
+                        PlayerData pd = Cosmetics.getPlayerData(player);
+                        e.setCancelled(true);
+                        if (this.cooldownMap.containsKey(player) && System.currentTimeMillis() < (Long)this.cooldownMap.get(player)) {
+                            player.sendMessage(TextUtil.colorize("&cYou must wait 2 seconds between spray uses!"));
+                            player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
+                        } else {
+                            this.cooldownMap.put(player, System.currentTimeMillis() + 2000L);
+                            ItemFrame frame = (ItemFrame)e.getRightClicked();
+                            int id = pd.getSelectedCosmetic(CosmeticType.SPRAY);
+                            if (id == 0) {
+                                LinkedList<Integer> indexes = new LinkedList();
+                                pd.getOwnedCosmetics().entrySet().stream().filter((m) -> {
+                                    return ((Integer)m.getKey()).equals(CosmeticType.SPRAY.getId());
+                                }).forEach((map) -> {
+                                    indexes.addAll((Collection)map.getValue());
+                                });
+                                if (!indexes.isEmpty()) {
+                                    int randIndex = (Integer)indexes.get((new Random()).nextInt(indexes.size()));
+                                    frame.setItem(SprayCosmetic.getById(randIndex).getMap());
+                                }
+                            } else {
+                                frame.setItem(SprayCosmetic.getById(id).getMap());
+                                player.playSound(frame.getLocation(), Sound.SILVERFISH_HIT, 1.0F, 1.0F);
+                                (new ParticleBuilder(frame.getLocation(), EnumParticle.SPELL_MOB)).setVelocity(1.0F).setCount(10).play();
+                                frame.getNearbyEntities(3.0D, 3.0D, 3.0D).stream().filter((en) -> {
+                                    return en.getType() == EntityType.ARMOR_STAND && en.hasMetadata("SprayHologram");
+                                }).forEach(Entity::remove);
+                            }
+                        }
+                    }
+                }
             }
-            int randIndex = (Integer)indexes.get(new Random().nextInt(indexes.size()));
-            frame.setItem(SprayCosmetic.getById(randIndex).getMap());
-            return;
         }
-        frame.setItem(SprayCosmetic.getById(id).getMap());
-        player.playSound(frame.getLocation(), Sound.SILVERFISH_HIT, 1.0f, 1.0f);
-        new ParticleBuilder(frame.getLocation(), EnumParticle.SPELL_MOB).setVelocity(1.0f).setCount(10).play();
-        frame.getNearbyEntities(3.0, 3.0, 3.0).stream().filter(en -> en.getType() == EntityType.ARMOR_STAND && en.hasMetadata("SprayHologram")).forEach(Entity::remove);
     }
 
     @EventHandler
@@ -108,23 +83,27 @@ implements Listener {
         e.setCancelled(true);
     }
 
-    @EventHandler(priority=EventPriority.LOWEST)
+    @EventHandler(
+        priority = EventPriority.LOWEST
+    )
     public void onStart(GameStateChangeEvent e) {
-        if (e.getNewState() != GameState.playing) {
-            return;
+        if (e.getNewState() == GameState.playing) {
+            IArena a = e.getArena();
+            a.getWorld().getEntities().stream().filter((en) -> {
+                return en.getType() == EntityType.ITEM_FRAME;
+            }).forEach((en) -> {
+                ItemFrame itf = (ItemFrame)en;
+                Location l = itf.getLocation().clone().subtract(0.0D, 2.75D, 0.0D);
+                if (itf.getFacing().getModX() != 0) {
+                    l.add(itf.getFacing().getModX() == -1 ? -0.1D : 0.1D, 0.0D, 0.0D);
+                } else if (itf.getFacing().getModZ() != 0) {
+                    l.add(0.0D, 0.0D, itf.getFacing().getModZ() == -1 ? -0.1D : 0.1D);
+                }
+
+                Cosmetics.getSprayHologramHandler().add(a, this.spawnArmorStand(l));
+            });
+            Cosmetics.getSprayHologramHandler().add(a);
         }
-        IArena a = e.getArena();
-        a.getWorld().getEntities().stream().filter(en -> en.getType() == EntityType.ITEM_FRAME).forEach(en -> {
-            ItemFrame itf = (ItemFrame)en;
-            Location l = itf.getLocation().clone().subtract(0.0, 2.75, 0.0);
-            if (itf.getFacing().getModX() != 0) {
-                l.add(itf.getFacing().getModX() == -1 ? -0.1 : 0.1, 0.0, 0.0);
-            } else if (itf.getFacing().getModZ() != 0) {
-                l.add(0.0, 0.0, itf.getFacing().getModZ() == -1 ? -0.1 : 0.1);
-            }
-            Cosmetics.getSprayHologramHandler().add(a, this.spawnArmorStand(l));
-        });
-        Cosmetics.getSprayHologramHandler().add(a);
     }
 
     private ArmorStand spawnArmorStand(Location l) {
@@ -135,8 +114,8 @@ implements Listener {
         as.setCustomNameVisible(true);
         as.setVisible(false);
         as.setRemoveWhenFarAway(true);
-        as.setMetadata("SprayHologram", (MetadataValue)new FixedMetadataValue((Plugin)Cosmetics.getInstance(), (Object)true));
+        as.setMetadata("SprayHologram", new FixedMetadataValue(Cosmetics.getInstance(), true));
         return as;
     }
 }
-
+ 

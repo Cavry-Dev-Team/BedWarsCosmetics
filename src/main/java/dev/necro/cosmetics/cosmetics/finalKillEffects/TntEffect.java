@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  net.minecraft.server.v1_8_R3.EnumParticle
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.entity.TNTPrimed
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.metadata.FixedMetadataValue
- *  org.bukkit.metadata.MetadataValue
- *  org.bukkit.plugin.Plugin
- */
 package dev.necro.cosmetics.cosmetics.finalKillEffects;
 
 import java.util.Arrays;
@@ -64,11 +50,13 @@ extends FinalKillCosmetic {
 
     @Override
     public void runEffect(Location location) {
-        location.add(0.0, 3.0, 0.0);
+        location.add(0.0D, 3.0D, 0.0D);
         TNTPrimed tntPrimed = (TNTPrimed)location.getWorld().spawn(location, TNTPrimed.class);
-        tntPrimed.setMetadata("FinalKillEffect", (MetadataValue)new FixedMetadataValue((Plugin)Cosmetics.getInstance(), (Object)true));
+        tntPrimed.setMetadata("FinalKillEffect", new FixedMetadataValue(Cosmetics.getInstance(), true));
         tntPrimed.setFuseTicks(40);
-        Bukkit.getScheduler().runTaskLater((Plugin)Cosmetics.getInstance(), () -> new ParticleBuilder(tntPrimed.getLocation(), EnumParticle.EXPLOSION_HUGE).setVelocity(2.0f).setCount(5).play(), 40L);
+        Bukkit.getScheduler().runTaskLater(Cosmetics.getInstance(), () -> {
+            (new ParticleBuilder(tntPrimed.getLocation(), EnumParticle.EXPLOSION_HUGE)).setVelocity(2.0F).setCount(5).play();
+        }, 40L);
     }
 }
 

@@ -1,20 +1,9 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.entity.Item
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.util.Vector
- */
 package dev.necro.cosmetics.cosmetics.finalKillEffects;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import java.util.Objects;
 import dev.necro.cosmetics.Cosmetics;
 import dev.necro.cosmetics.api.cosmetics.CosmeticRarity;
 import dev.necro.cosmetics.api.cosmetics.finalKill.FinalKillCosmetic;
@@ -67,16 +56,20 @@ extends FinalKillCosmetic {
 
     public void drop(Location location, Vector vector) {
         Material material = Material.LEATHER;
-        int rand = new Random().nextInt(3);
+        int rand = (new Random()).nextInt(3);
         if (rand == 1) {
             material = Material.RAW_BEEF;
         } else if (rand == 2) {
             material = Material.COOKED_BEEF;
         }
+
         Item item = location.getWorld().dropItemNaturally(location, new ItemStack(material));
         item.setPickupDelay(Integer.MAX_VALUE);
         item.setVelocity(vector);
-        Bukkit.getScheduler().runTaskLater((Plugin)Cosmetics.getInstance(), ((Item)item)::remove, 40L);
-    }
+        BukkitScheduler var10000 = Bukkit.getScheduler();
+        Cosmetics var10001 = Cosmetics.getInstance();
+        Objects.requireNonNull(item);
+        var10000.runTaskLater(var10001, item::remove, 40L);
+    
 }
 

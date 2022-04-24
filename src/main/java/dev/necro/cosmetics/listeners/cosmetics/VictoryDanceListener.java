@@ -32,63 +32,74 @@ import org.bukkit.projectiles.ProjectileSource;
 import org.spigotmc.event.entity.EntityDismountEvent;
 
 public class VictoryDanceListener implements Listener {
-    private List<UUID> players = new ArrayList<UUID>();
+    private List<UUID> players = new ArrayList();
 
     @EventHandler
     public void onWin(GameEndEvent e) {
-        for (UUID aliveWinner : e.getAliveWinners()) {
-            PlayerData pd = Cosmetics.getPlayerData(Bukkit.getPlayer((UUID)aliveWinner));
+        Iterator var2 = e.getAliveWinners().iterator();
+
+        while(var2.hasNext()) {
+            UUID aliveWinner = (UUID)var2.next();
+            PlayerData pd = Cosmetics.getPlayerData(Bukkit.getPlayer(aliveWinner));
             int id = pd.getSelectedCosmetic(CosmeticType.VICTORY_DANCE);
-            if (id == -1) continue;
-            if (id == 0) {
-                LinkedList indexes = new LinkedList();
-                pd.getOwnedCosmetics().entrySet().stream().filter(m -> ((Integer)m.getKey()).equals(CosmeticType.VICTORY_DANCE.getId())).forEach(map -> indexes.addAll((Collection)map.getValue()));
-                if (indexes.isEmpty()) {
+            if (id != -1) {
+                if (id == 0) {
+                    LinkedList<Integer> indexes = new LinkedList();
+                    pd.getOwnedCosmetics().entrySet().stream().filter((m) -> {
+                        return ((Integer)m.getKey()).equals(CosmeticType.VICTORY_DANCE.getId());
+                    }).forEach((map) -> {
+                        indexes.addAll((Collection)map.getValue());
+                    });
+                    if (indexes.isEmpty()) {
+                        return;
+                    }
+
+                    int randIndex = (Integer)indexes.get((new Random()).nextInt(indexes.size()));
+                    VictoryDanceCosmetic.getById((Integer)indexes.get(randIndex)).runEffect(Bukkit.getPlayer(aliveWinner));
                     return;
                 }
-                int randIndex = (Integer)indexes.get(new Random().nextInt(indexes.size()));
-                VictoryDanceCosmetic.getById((Integer)indexes.get(randIndex)).runEffect(Bukkit.getPlayer((UUID)aliveWinner));
-                return;
+
+                VictoryDanceCosmetic.getById(id).runEffect(Bukkit.getPlayer(aliveWinner));
+                this.players.add(aliveWinner);
             }
-            VictoryDanceCosmetic.getById(id).runEffect(Bukkit.getPlayer((UUID)aliveWinner));
-            this.players.add(aliveWinner);
         }
+
     }
 
     @EventHandler
     public void onDamage(EntityDamageEvent e) {
-        switch (e.getEntity().getType()) {
-            case PLAYER: {
-                if (e.getEntity().getVehicle() == null) break;
+        switch(e.getEntity().getType()) {
+        case PLAYER:
+            if (e.getEntity().getVehicle() != null) {
                 if (e.getEntity().getVehicle().getType() == EntityType.WITHER) {
                     e.setCancelled(true);
                 }
-                if (e.getEntity().getVehicle().getType() == EntityType.ENDER_DRAGON) {
+
+                if (this.players.contains(e.getEntity().getUniqueId())) {
                     e.setCancelled(true);
                 }
-                if (!this.players.contains(e.getEntity().getUniqueId())) break;
-                e.setCancelled(true);
-                break;
             }
-            case ENDER_DRAGON: 
-            case WITHER: 
-            case GHAST: 
-            case PIG: {
-                e.setCancelled(true);
-            }
+            break;
+        case ENDER_DRAGON:
+        case WITHER:
+        case GHAST:
+        case PIG:
+            e.setCancelled(true);
         }
+
     }
 
     @EventHandler
     public void onDismount(EntityDismountEvent e) {
-        if (!e.getEntity().getType().equals((Object)EntityType.PLAYER)) {
-            return;
-        }
-        switch (e.getDismounted().getType()) {
-            case ENDER_DRAGON: 
-            case WITHER: 
-            case GHAST: {
-                Bukkit.getScheduler().runTaskLater((Plugin)Cosmetics.getInstance(), () -> e.getDismounted().setPassenger(e.getEntity()), 1L);
+        if (e.getEntity().getType().equals(EntityType.PLAYER)) {
+            switch(e.getDismounted().getType()) {
+            case ENDER_DRAGON:
+            case WITHER:
+            case GHAST:
+                Bukkit.getScheduler().runTaskLater(Cosmetics.getInstance(), () -> {
+                    e.getDismounted().setPassenger(e.getEntity());
+                }, 1L);
+            default:
             }
         }
     }
@@ -98,9 +109,10 @@ public class VictoryDanceListener implements Listener {
         Player player = e.getPlayer();
         if (player.getVehicle() instanceof Wither) {
             WitherSkull witherSkull = (WitherSkull)player.getWorld().spawn(player.getEyeLocation().clone().add(player.getEyeLocation().getDirection().normalize().multiply(2)), WitherSkull.class);
-            witherSkull.setShooter((ProjectileSource)player);
+            witherSkull.setShooter(player);
             witherSkull.setVelocity(player.getEyeLocation().clone().getDirection().normalize().multiply(3));
         }
+
     }
 
     @EventHandler
@@ -108,27 +120,24 @@ public class VictoryDanceListener implements Listener {
         if (e.getEntity() instanceof Wither) {
             e.setCancelled(true);
         }
+
     }
 
     @EventHandler
     public void onToyStick(PlayerInteractEvent e) {
         Player player = e.getPlayer();
-        if (!e.getAction().equals((Object)Action.LEFT_CLICK_BLOCK) && !e.getAction().equals((Object)Action.RIGHT_CLICK_BLOCK)) {
-            return;
+        if (e.getAction().equals(Action.LEFT_CLICK_BLOCK) || e.getAction().equals(Action.RIGHT_CLICK_BLOCK)) {
+            if (player.getItemInHand() != null) {
+                if (!player.getItemInHand().getType().equals(Material.AIR)) {
+                    if (ItemBuilder.getTag(player.getItemInHand(), "data").equals("ToyStickDance")) {
+                        Cuboid cuboid = new Cuboid(e.getClickedBlock().getLocation(), 3);
+                        cuboid.getCachedBlocks().forEach(ToyStickDance::animateBlock);
+                        player.setVelocity(player.getLocation().getDirection().setY(7).multiply(2));
+                        player.getWorld().createExplosion(e.getClickedBlock().getLocation(), 0.0F, false);
+                    }
+                }
+            }
         }
-        if (player.getItemInHand() == null) {
-            return;
-        }
-        if (player.getItemInHand().getType().equals((Object)Material.AIR)) {
-            return;
-        }
-        if (!ItemBuilder.getTag(player.getItemInHand(), "data").equals("ToyStickDance")) {
-            return;
-        }
-        Cuboid cuboid = new Cuboid(e.getClickedBlock().getLocation(), 3);
-        cuboid.getCachedBlocks().forEach(ToyStickDance::animateBlock);
-        player.setVelocity(player.getLocation().getDirection().setY(7).multiply(2));
-        player.getWorld().createExplosion(e.getClickedBlock().getLocation(), 0.0f, false);
     }
 }
-
+ 
