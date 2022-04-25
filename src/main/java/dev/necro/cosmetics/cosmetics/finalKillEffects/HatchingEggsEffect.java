@@ -16,7 +16,6 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class HatchingEggsEffect
@@ -54,7 +53,7 @@ extends FinalKillCosmetic {
     @Override
     public void runEffect(Location location) {
         location.add(0.0, 8.0, 0.0);
-        final ArrayList<Item> items = new ArrayList<Item>();
+        final ArrayList<Item> items = new ArrayList<>();
         for (int i = 0; i < 10; ++i) {
             Item item = location.getWorld().dropItemNaturally(location.clone().add(MathUtil.getNegative(0.0, 5.0), 0.0, MathUtil.getNegative(0.0, 5.0)), new ItemStack(Material.EGG));
             items.add(item);
@@ -72,11 +71,11 @@ extends FinalKillCosmetic {
                         s.remove();
                         Entity e = s.getLocation().getWorld().spawnEntity(s.getLocation(), EntityType.CHICKEN);
                         new ParticleBuilder(e.getLocation(), EnumParticle.CLOUD).play();
-                        Bukkit.getScheduler().runTaskLater((Plugin)Cosmetics.getInstance(), ((Entity)e)::remove, 60L);
+                        Bukkit.getScheduler().runTaskLater(Cosmetics.getInstance(), ((Entity)e)::remove, 60L);
                     }
                 });
             }
-        }.runTaskTimer((Plugin)Cosmetics.getInstance(), 0L, 1L);
+        }.runTaskTimer(Cosmetics.getInstance(), 0L, 1L);
     }
 }
 

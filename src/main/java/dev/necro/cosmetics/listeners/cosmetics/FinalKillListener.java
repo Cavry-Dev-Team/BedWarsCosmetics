@@ -1,7 +1,6 @@
 package dev.necro.cosmetics.listeners.cosmetics;
 
 import com.andrei1058.bedwars.api.events.player.PlayerKillEvent;
-import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
 
@@ -22,11 +21,11 @@ public class FinalKillListener implements Listener {
             int id = pd.getSelectedCosmetic(CosmeticType.FINAL_KILL);
             if (id != -1) {
                 if (id == 0) {
-                    LinkedList<Integer> indexes = new LinkedList();
+                    LinkedList<Integer> indexes = new LinkedList<>();
                     pd.getOwnedCosmetics().entrySet().stream().filter((m) -> {
-                        return ((Integer)m.getKey()).equals(CosmeticType.FINAL_KILL.getId());
+                        return (m.getKey()).equals(CosmeticType.FINAL_KILL.getId());
                     }).forEach((map) -> {
-                        indexes.addAll((Collection)map.getValue());
+                        indexes.addAll(map.getValue());
                     });
                     if (!indexes.isEmpty()) {
                         int randIndex = (Integer)indexes.get((new Random()).nextInt(indexes.size()));

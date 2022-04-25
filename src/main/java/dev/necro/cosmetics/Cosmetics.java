@@ -32,9 +32,7 @@ import net.citizensnpcs.api.CitizensAPI;
 import net.citizensnpcs.api.npc.NPC;
 import net.citizensnpcs.api.npc.NPCRegistry;
 import org.bukkit.Bukkit;
-import org.bukkit.command.CommandExecutor;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class Cosmetics extends JavaPlugin {
@@ -55,7 +53,7 @@ public class Cosmetics extends JavaPlugin {
         instance = this;
         log = this.getLogger();
         vaultSupport = new VaultSupport(this);
-        this.getCommand("cosmetics").setExecutor((CommandExecutor)new CosmeticsCommand());
+        this.getCommand("cosmetics").setExecutor(new CosmeticsCommand());
         this.saveDefaultConfig();
         isLobby = this.getConfig().getBoolean("lobby-server");
         db = new Database();
@@ -66,16 +64,16 @@ public class Cosmetics extends JavaPlugin {
             this.getLogger().info("Can't connect to MySQL database, this add-on now will disable.");
             this.setEnabled(false);
         }
-        Arrays.asList(new ConnectionsListener(), new MenuListener(), new WorldLoadListener()).forEach(l -> Bukkit.getPluginManager().registerEvents(l, (Plugin)this));
+        Arrays.asList(new ConnectionsListener(), new MenuListener(), new WorldLoadListener()).forEach(l -> Bukkit.getPluginManager().registerEvents(l, this));
         if (!Cosmetics.isLobby()) {
-            bedWars = (BedWars)Bukkit.getServicesManager().getRegistration(BedWars.class).getProvider();
-            Arrays.asList(new BedDestroyListener(), new FinalKillListener(), new VictoryDanceListener(), new SprayListener(), new DeathCryListener(), new KillMessagesListener(), new ProjectileTrailListener(), new ShopkeeperSkinListener()).forEach(l -> Bukkit.getPluginManager().registerEvents(l, (Plugin)this));
+            bedWars = Bukkit.getServicesManager().getRegistration(BedWars.class).getProvider();
+            Arrays.asList(new BedDestroyListener(), new FinalKillListener(), new VictoryDanceListener(), new SprayListener(), new DeathCryListener(), new KillMessagesListener(), new ProjectileTrailListener(), new ShopkeeperSkinListener()).forEach(l -> Bukkit.getPluginManager().registerEvents(l, this));
         }
         NPCRegistry = CitizensAPI.getNPCRegistry();
         projectileHandler = new ProjectileParticleHandler();
-        projectileHandler.start((Plugin)this);
+        projectileHandler.start(this);
         sprayHologramHandler = new SprayHologramHandler();
-        sprayHologramHandler.start((Plugin)this);
+        sprayHologramHandler.start(this);
         CosmeticsManager.loadCosmetics();
         boolean bl = isPapi = Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null;
         if (isPapi) {
@@ -84,13 +82,13 @@ public class Cosmetics extends JavaPlugin {
     }
 
     public void onDisable() {
-        Bukkit.getScheduler().cancelTasks((Plugin)this);
+        Bukkit.getScheduler().cancelTasks(this);
         npcMap.clear();
         playerDataMap.clear();
     }
 
     public static PlayerData getPlayerData(Player player) {
-        return playerDataMap.getOrDefault((Object)player, new PlayerData(player.getUniqueId()));
+        return playerDataMap.getOrDefault(player, new PlayerData(player.getUniqueId()));
     }
 
     public static void addPlayerData(Player player, PlayerData playerData) {
@@ -98,22 +96,22 @@ public class Cosmetics extends JavaPlugin {
     }
 
     public static void removePlayerData(Player player) {
-        playerDataMap.remove((Object)player);
+        playerDataMap.remove(player);
     }
 
     public static List<NPC> getNpcs(IArena a) {
-        return npcMap.getOrDefault((Object)a, Collections.emptyList());
+        return npcMap.getOrDefault(a, Collections.emptyList());
     }
 
     public static void addNpc(IArena a, NPC ... npc) {
-        if (!npcMap.containsKey((Object)a)) {
-            npcMap.put(a, new ArrayList());
+        if (!npcMap.containsKey(a)) {
+            npcMap.put(a, new ArrayList<>());
         }
-        npcMap.get((Object)a).addAll(Arrays.asList(npc));
+        npcMap.get(a).addAll(Arrays.asList(npc));
     }
 
     public static void removeNpcs(IArena a) {
-        npcMap.remove((Object)a);
+        npcMap.remove(a);
     }
 
     public static Cosmetics getInstance() {
@@ -159,8 +157,8 @@ public class Cosmetics extends JavaPlugin {
     static {
         isLobby = false;
         isPapi = false;
-        playerDataMap = new HashMap();
-        npcMap = new HashMap();
+        playerDataMap = new HashMap<>();
+        npcMap = new HashMap<>();
     }
 }
 

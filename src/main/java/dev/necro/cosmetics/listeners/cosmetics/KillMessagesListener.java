@@ -14,7 +14,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.plugin.Plugin;
 
 public class KillMessagesListener implements Listener {
     @EventHandler
@@ -32,7 +31,7 @@ public class KillMessagesListener implements Listener {
                                 return;
                             }
 
-                            km = KillMessageCosmetic.getById((Integer)pd.getOwnedCosmetics(CosmeticType.KILL_MESSAGE).get((new Random()).nextInt(pd.getOwnedCosmetics().size())));
+                            km = KillMessageCosmetic.getById(pd.getOwnedCosmetics(CosmeticType.KILL_MESSAGE).get((new Random()).nextInt(pd.getOwnedCosmetics().size())));
                         } else {
                             km = KillMessageCosmetic.getById(selected);
                         }
@@ -92,7 +91,7 @@ public class KillMessagesListener implements Listener {
                         return;
                     }
 
-                    km = KillMessageCosmetic.getById((Integer)pd.getOwnedCosmetics(CosmeticType.KILL_MESSAGE).get((new Random()).nextInt(pd.getOwnedCosmetics().size())));
+                    km = KillMessageCosmetic.getById(pd.getOwnedCosmetics(CosmeticType.KILL_MESSAGE).get((new Random()).nextInt(pd.getOwnedCosmetics().size())));
                 } else {
                     km = KillMessageCosmetic.getById(selected);
                 }

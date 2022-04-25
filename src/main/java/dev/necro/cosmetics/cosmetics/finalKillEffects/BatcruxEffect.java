@@ -25,11 +25,9 @@ import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class BatcruxEffect
-extends FinalKillCosmetic {
+public class BatcruxEffect extends FinalKillCosmetic {
     final String texture = "eyJ0aW1lc3RhbXAiOjE1MDc0ODc1OTk5NTMsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzY2Y2ZhYjFkMmY3NjNmMzMzYjVlMWJkY2QxYWQxNjJjN2YxMmExYWMyMjI0NDYzYTE0NDY0M2VjMjNmOTgifX19";
 
     @Override
@@ -64,7 +62,7 @@ extends FinalKillCosmetic {
 
     @Override
     public void runEffect(Location location) {
-        final List<Entity> bats = new ArrayList();
+        final List<Entity> bats = new ArrayList<>();
         location.add(0.0D, 2.0D, 0.0D);
 
         for(int i = 0; i < 7; ++i) {

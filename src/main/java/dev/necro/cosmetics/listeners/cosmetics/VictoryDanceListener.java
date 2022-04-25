@@ -2,7 +2,6 @@ package dev.necro.cosmetics.listeners.cosmetics;
 
 import com.andrei1058.bedwars.api.events.gameplay.GameEndEvent;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -28,12 +27,10 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.plugin.Plugin;
-import org.bukkit.projectiles.ProjectileSource;
 import org.spigotmc.event.entity.EntityDismountEvent;
 
 public class VictoryDanceListener implements Listener {
-    private List<UUID> players = new ArrayList();
+    private List<UUID> players = new ArrayList<>();
 
     @EventHandler
     public void onWin(GameEndEvent e) {
@@ -45,18 +42,18 @@ public class VictoryDanceListener implements Listener {
             int id = pd.getSelectedCosmetic(CosmeticType.VICTORY_DANCE);
             if (id != -1) {
                 if (id == 0) {
-                    LinkedList<Integer> indexes = new LinkedList();
+                    LinkedList<Integer> indexes = new LinkedList<>();
                     pd.getOwnedCosmetics().entrySet().stream().filter((m) -> {
-                        return ((Integer)m.getKey()).equals(CosmeticType.VICTORY_DANCE.getId());
+                        return (m.getKey()).equals(CosmeticType.VICTORY_DANCE.getId());
                     }).forEach((map) -> {
-                        indexes.addAll((Collection)map.getValue());
+                        indexes.addAll(map.getValue());
                     });
                     if (indexes.isEmpty()) {
                         return;
                     }
 
-                    int randIndex = (Integer)indexes.get((new Random()).nextInt(indexes.size()));
-                    VictoryDanceCosmetic.getById((Integer)indexes.get(randIndex)).runEffect(Bukkit.getPlayer(aliveWinner));
+                    int randIndex = indexes.get((new Random()).nextInt(indexes.size()));
+                    VictoryDanceCosmetic.getById(indexes.get(randIndex)).runEffect(Bukkit.getPlayer(aliveWinner));
                     return;
                 }
 
@@ -73,6 +70,9 @@ public class VictoryDanceListener implements Listener {
         case PLAYER:
             if (e.getEntity().getVehicle() != null) {
                 if (e.getEntity().getVehicle().getType() == EntityType.WITHER) {
+                    e.setCancelled(true);
+                }
+                if (e.getEntity().getVehicle().getType() == EntityType.ENDER_DRAGON) {
                     e.setCancelled(true);
                 }
 
@@ -109,7 +109,7 @@ public class VictoryDanceListener implements Listener {
     public void onWitherShoot(PlayerInteractEvent e) {
         Player player = e.getPlayer();
         if (player.getVehicle() instanceof Wither) {
-            WitherSkull witherSkull = (WitherSkull)player.getWorld().spawn(player.getEyeLocation().clone().add(player.getEyeLocation().getDirection().normalize().multiply(2)), WitherSkull.class);
+            WitherSkull witherSkull = player.getWorld().spawn(player.getEyeLocation().clone().add(player.getEyeLocation().getDirection().normalize().multiply(2)), WitherSkull.class);
             witherSkull.setShooter(player);
             witherSkull.setVelocity(player.getEyeLocation().clone().getDirection().normalize().multiply(3));
         }

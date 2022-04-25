@@ -34,7 +34,7 @@ import org.bukkit.metadata.MetadataValue;
 import org.bukkit.plugin.Plugin;
 
 public class SprayListener implements Listener {
-    private final HashMap<Player, Long> cooldownMap = new HashMap();
+    private final HashMap<Player, Long> cooldownMap = new HashMap<>();
 
     @EventHandler
     public void onSpray(PlayerInteractEntityEvent e) {
