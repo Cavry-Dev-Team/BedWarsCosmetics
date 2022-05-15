@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  com.andrei1058.bedwars.api.arena.IArena
- *  org.bukkit.entity.ArmorStand
- *  org.bukkit.entity.Entity
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.scheduler.BukkitRunnable
- */
 package dev.necro.cosmetics.cosmetics.sprays;
 
 import com.andrei1058.bedwars.api.arena.IArena;
@@ -20,8 +10,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class SprayHologramHandler
-extends BukkitRunnable {
+public class SprayHologramHandler extends BukkitRunnable {
     private static final HashMap<IArena, List<ArmorStand>> sprayHoloMap = new HashMap();
     private static final HashMap<IArena, Long> arenaMap = new HashMap();
 

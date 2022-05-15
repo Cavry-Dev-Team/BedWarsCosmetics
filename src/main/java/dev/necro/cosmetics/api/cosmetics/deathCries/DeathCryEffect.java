@@ -24,7 +24,9 @@ extends Cosmetic {
 
     public static void register(DeathCryEffect dce) {
         deathCryEffects.add(dce);
-        Cosmetics.getLog().log(Level.INFO, "Death cry cosmetic: " + dce.getDisplayName() + " loaded.");
+        if (!Cosmetics.isLobby()) {
+            Cosmetics.getLog().log(Level.INFO, "Death cry cosmetic: " + dce.getDisplayName() + " loaded.");
+        }
     }
 
     public static DeathCryEffect getById(int id) {

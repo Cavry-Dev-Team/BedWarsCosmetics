@@ -24,7 +24,9 @@ extends Cosmetic {
 
     public static void register(BedDestroyCosmetic effect) {
         bedDestroyEffects.add(effect);
-        Cosmetics.getLog().log(Level.INFO, "Bed destroy cosmetic: " + effect.getDisplayName() + " loaded.");
+        if (!Cosmetics.isLobby()) {
+            Cosmetics.getLog().log(Level.INFO, "Bed destroy cosmetic: " + effect.getDisplayName() + " loaded.");
+        }    
     }
 
     public static BedDestroyCosmetic getById(int id) {

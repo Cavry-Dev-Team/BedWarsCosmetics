@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.entity.Player
- */
 package dev.necro.cosmetics.api.cosmetics.victoryDances;
 
 import java.util.ArrayList;
@@ -25,7 +19,9 @@ extends Cosmetic {
 
     public static void register(VictoryDanceCosmetic victoryDanceCosmetic) {
         victoryDances.add(victoryDanceCosmetic);
-        Cosmetics.getLog().log(Level.INFO, "Victory dance cosmetic: " + victoryDanceCosmetic.getDisplayName() + " loaded.");
+        if (!Cosmetics.isLobby()) {
+            Cosmetics.getLog().log(Level.INFO, "Victory dance cosmetic: " + victoryDanceCosmetic.getDisplayName() + " loaded.");
+        }
     }
 
     public static VictoryDanceCosmetic getById(int id) {

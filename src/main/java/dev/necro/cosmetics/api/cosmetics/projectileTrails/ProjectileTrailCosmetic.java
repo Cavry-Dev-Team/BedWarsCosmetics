@@ -49,7 +49,9 @@ extends Cosmetic {
 
     public static void register(ProjectileTrailCosmetic effect) {
         projectileTrails.add(effect);
-        Cosmetics.getLog().log(Level.INFO, "Arrow trail cosmetic: " + effect.getDisplayName() + " loaded.");
+        if (!Cosmetics.isLobby()) {
+            Cosmetics.getLog().log(Level.INFO, "Arrow trail cosmetic: " + effect.getDisplayName() + " loaded.");
+        }
     }
 
     public static ProjectileTrailCosmetic getById(int id) {

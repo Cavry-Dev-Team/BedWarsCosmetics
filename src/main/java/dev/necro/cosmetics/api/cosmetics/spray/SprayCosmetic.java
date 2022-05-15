@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.World
- *  org.bukkit.inventory.ItemStack
- */
 package dev.necro.cosmetics.api.cosmetics.spray;
 
 import java.awt.image.BufferedImage;
@@ -62,7 +54,9 @@ public class SprayCosmetic extends Cosmetic {
 
     public static void register(SprayCosmetic sprayCosmetic) {
         sprayCosmetics.add(sprayCosmetic);
-        Cosmetics.getLog().log(Level.INFO, "Spray cosmetic: " + sprayCosmetic.getDisplayName() + " loaded.");
+        if (!Cosmetics.isLobby()) {
+            Cosmetics.getLog().log(Level.INFO, "Spray cosmetic: " + sprayCosmetic.getDisplayName() + " loaded.");
+        }
     }
 
     public static SprayCosmetic getById(int id) {

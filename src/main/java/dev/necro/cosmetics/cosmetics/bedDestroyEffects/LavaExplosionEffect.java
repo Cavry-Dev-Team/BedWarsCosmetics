@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- */
 package dev.necro.cosmetics.cosmetics.bedDestroyEffects;
 
 import java.util.Arrays;
@@ -56,8 +46,10 @@ extends BedDestroyCosmetic {
 
     @Override
     public void runEffect(Location bedLocation) {
-        bedLocation.add(0.0, 1.0, 0.0);
-        Bukkit.getScheduler().runTaskLater((Plugin)Cosmetics.getInstance(), () -> AnimationUtil.playBlockBreak(bedLocation, Material.STATIONARY_LAVA), 3L);
+        bedLocation.add(0.0D, 1.0D, 0.0D);
+        Bukkit.getScheduler().runTaskLater(Cosmetics.getInstance(), () -> {
+            AnimationUtil.playBlockBreak(bedLocation, Material.STATIONARY_LAVA);
+        }, 3L);
     }
 }
 

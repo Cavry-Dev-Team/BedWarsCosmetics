@@ -66,7 +66,9 @@ extends Cosmetic {
 
     public static void register(KillMessageCosmetic message) {
         killMessageCosmetics.add(message);
-        Cosmetics.getLog().log(Level.INFO, "Kill message cosmetic: " + message.getDisplayName() + " loaded.");
+        if (!Cosmetics.isLobby()) {
+            Cosmetics.getLog().log(Level.INFO, "Kill message cosmetic: " + message.getDisplayName() + " loaded.");
+        }
     }
 
     public static KillMessageCosmetic getById(int id) {

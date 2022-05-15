@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  net.minecraft.server.v1_8_R3.EnumParticle
- *  org.bukkit.Location
- *  org.bukkit.Material
- *  org.bukkit.inventory.ItemStack
- *  org.bukkit.plugin.Plugin
- *  org.bukkit.scheduler.BukkitRunnable
- */
 package dev.necro.cosmetics.cosmetics.bedDestroyEffects;
 
 import java.util.Arrays;
@@ -59,35 +48,38 @@ extends BedDestroyCosmetic {
 
     @Override
     public void runEffect(final Location bedLocation) {
-        bedLocation.add(0.0, 0.3, 0.0);
-        new BukkitRunnable(){
+        bedLocation.add(0.0D, 0.3D, 0.0D);
+        (new BukkitRunnable() {
             int value = 10;
             final int maxHeight = 8;
             final int lines = 15;
-            final double maxRadius = 4.0;
-            final double heightIncrement = 0.5;
-            final double radiusIncrement = 0.5;
-            double angle = 0.0;
+            final double maxRadius = 4.0D;
+            final double heightIncrement = 0.5D;
+            final double radiusIncrement = 0.5D;
+            double angle = 0.0D;
 
             public void run() {
                 if (this.value <= 0) {
                     this.cancel();
-                    return;
-                }
-                new ParticleBuilder(bedLocation, EnumParticle.SMOKE_NORMAL).setCount(5).play();
-                for (int l = 0; l < 15; ++l) {
-                    for (double y = 0.0; y < 8.0; y += 0.5) {
-                        double radius = y * 0.5;
-                        double a = Math.toRadians(24.0 * (double)l + y * 25.0 - this.angle);
-                        double x = Math.cos(a) * radius;
-                        double z = Math.sin(a) * radius;
-                        new ParticleBuilder(bedLocation.clone().add(x, y, z), EnumParticle.FIREWORKS_SPARK).play();
+                } else {
+                    (new ParticleBuilder(bedLocation, EnumParticle.SMOKE_NORMAL)).setCount(5).play();
+
+                    for(int l = 0; l < 15; ++l) {
+                        for(double y = 0.0D; y < 8.0D; y += 0.5D) {
+                            double radius = y * 0.5D;
+                            double a = Math.toRadians(24.0D * (double)l + y * 25.0D - this.angle);
+                            double x = Math.cos(a) * radius;
+                            double z = Math.sin(a) * radius;
+                            (new ParticleBuilder(bedLocation.clone().add(x, y, z), EnumParticle.FIREWORKS_SPARK)).play();
+                        }
+
+                        ++this.angle;
                     }
-                    this.angle += 1.0;
+
+                    --this.value;
                 }
-                --this.value;
             }
-        }.runTaskTimer((Plugin)Cosmetics.getInstance(), 0L, 10L);
+        }).runTaskTimer(Cosmetics.getInstance(), 0L, 10L);
     }
 }
 

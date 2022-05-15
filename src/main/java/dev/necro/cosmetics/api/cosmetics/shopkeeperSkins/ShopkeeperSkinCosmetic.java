@@ -32,7 +32,9 @@ extends Cosmetic {
 
     public static void register(ShopkeeperSkinCosmetic skin) {
         shopkeeperSkins.add(skin);
-        Cosmetics.getLog().log(Level.INFO, "Shopkeeper Skin: " + skin.getDisplayName() + " loaded.");
+        if (!Cosmetics.isLobby()) {
+            Cosmetics.getLog().log(Level.INFO, "Shopkeeper Skin: " + skin.getDisplayName() + " loaded.");
+        }
     }
 
     public static ShopkeeperSkinCosmetic getById(int id) {

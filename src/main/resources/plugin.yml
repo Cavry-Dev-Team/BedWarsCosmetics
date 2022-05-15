@@ -3,7 +3,7 @@ version: 0.0.4-SNAPSHOT
 main: dev.necro.cosmetics.Cosmetics
 authors: [ Necro, JektDV ]
 description: Just an simple bedwars cosmetics plugin
-website: cavrynetwork.xyz
+website: cavrynet.work
 
 softdepend:
   - BedWars1058

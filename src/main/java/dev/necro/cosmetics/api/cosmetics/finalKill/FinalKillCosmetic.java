@@ -21,7 +21,9 @@ extends Cosmetic {
 
     public static void register(FinalKillCosmetic dce) {
         finalKillEffects.add(dce);
-        Cosmetics.getLog().log(Level.INFO, "Final kill cosmetic: " + dce.getDisplayName() + " loaded.");
+        if (!Cosmetics.isLobby()) {
+            Cosmetics.getLog().log(Level.INFO, "Final kill cosmetic: " + dce.getDisplayName() + " loaded.");
+        }
     }
 
     public static FinalKillCosmetic getById(int id) {
