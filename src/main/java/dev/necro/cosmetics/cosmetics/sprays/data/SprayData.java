@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.150.
- */
 package dev.necro.cosmetics.cosmetics.sprays.data;
 
 public class SprayData {
